@@ -1,15 +1,20 @@
 package domain;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 //import jakarta.persistence.ManyToOne;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
 @Entity
 public class Artist {
     private Long id;
     private String name;
     private String genre;
+    private List<Event> events;
 
     public Artist() {
     }
@@ -43,5 +48,14 @@ public class Artist {
 
     public void setGenre(String artistGenre) {
         this.genre = artistGenre;
+    }
+
+    @OneToMany
+    public List<Event> getEvents() {
+        return events;
+    }
+
+    public void setEvents(List<Event> artistEvents) {
+        this.events = artistEvents;
     }
 }
