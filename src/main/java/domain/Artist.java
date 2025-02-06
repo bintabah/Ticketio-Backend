@@ -2,11 +2,10 @@ package domain;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
-//import jakarta.persistence.ManyToOne;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 
 @Entity
@@ -50,7 +49,7 @@ public class Artist {
         this.genre = artistGenre;
     }
 
-    @OneToMany
+    @OneToMany(mappedBy = "artist", cascade = CascadeType.PERSIST)
     public List<Event> getEvents() {
         return events;
     }

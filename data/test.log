@@ -2,3 +2,31 @@
 DISCONNECT
 /*C4*/SET SCHEMA PUBLIC
 DISCONNECT
+/*C5*/SET SCHEMA PUBLIC
+create sequence Artist_SEQ start with 1 increment by 50
+create sequence Event_SEQ start with 1 increment by 50
+create table Artist (id bigint not null, genre varchar(255), name varchar(255), primary key (id))
+create table Artist_Event (Artist_id bigint not null, events_eventId bigint not null unique)
+create table Event (capacity integer not null, popularity integer not null, price float(53) not null, artist_id bigint, date timestamp(6), eventId bigint not null, description varchar(255), label varchar(255), place varchar(255), status varchar(255), primary key (eventId))
+alter table Artist_Event add constraint FKo14k2517g4gm6i2bxjo7sy2vp foreign key (events_eventId) references Event
+alter table Artist_Event add constraint FKalvcs1884hevkqhs6k3c6a3o3 foreign key (Artist_id) references Artist
+alter table Event add constraint FKgqkg9mfj61epha39i7iq2q7xt foreign key (artist_id) references Artist
+DISCONNECT
+/*C6*/SET SCHEMA PUBLIC
+INSERT INTO ARTIST VALUES(1,'Zouk','Hadja')
+INSERT INTO ARTIST VALUES(2,'Coup\u00e9-d\u00e9cal\u00e9','Koffi')
+INSERT INTO EVENT VALUES(1000,100,20.0E0,1,'2025-02-06 11:18:52.720000',1,'Concert de Hadja \u00e0 Paris','Concert de Hadja','Paris','En cours')
+INSERT INTO EVENT VALUES(1000,100,20.0E0,1,'2025-02-06 11:18:52.720000',2,'Concert de Koffi \u00e0 Paris','Concert de Koffi','Paris','En cours')
+ALTER SEQUENCE PUBLIC.ARTIST_SEQ RESTART WITH 101
+ALTER SEQUENCE PUBLIC.EVENT_SEQ RESTART WITH 101
+COMMIT
+DISCONNECT
+/*C7*/SET SCHEMA PUBLIC
+INSERT INTO ARTIST VALUES(52,'Zouk','Hadja')
+INSERT INTO ARTIST VALUES(53,'Coup\u00e9-d\u00e9cal\u00e9','Koffi')
+INSERT INTO EVENT VALUES(1000,100,20.0E0,52,'2025-02-06 15:30:01.059000',52,'Concert de Hadja \u00e0 Paris','Concert de Hadja','Paris','En cours')
+INSERT INTO EVENT VALUES(1000,100,20.0E0,52,'2025-02-06 15:30:01.059000',53,'Concert de Koffi \u00e0 Paris','Concert de Koffi','Paris','En cours')
+ALTER SEQUENCE PUBLIC.ARTIST_SEQ RESTART WITH 151
+ALTER SEQUENCE PUBLIC.EVENT_SEQ RESTART WITH 151
+COMMIT
+DISCONNECT
