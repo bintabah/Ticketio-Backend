@@ -2,6 +2,8 @@ package domain;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.GeneratedValue;
 
 @Entity
@@ -107,5 +109,15 @@ public class Event {
 
     public void setPopularity(int popularity) {
         this.popularity = popularity;
+    }
+
+    @ManyToOne
+    @JoinColumn(name = "artist_id")
+    public Artist getArtist() {
+        return artist;
+    }
+
+    public void setArtist(Artist artist) {
+        this.artist = artist;
     }
 }
