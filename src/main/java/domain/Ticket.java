@@ -1,5 +1,7 @@
 package domain;
 
+import java.sql.Date;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -11,6 +13,9 @@ public class Ticket {
     private Long ticketId;
     private String noPlace;
     private String code;
+    private String status;
+    private Date datePurschased;
+
 
     private Event event;
     private User user;
@@ -67,5 +72,25 @@ public class Ticket {
 
     public void setUser(User user) {
         this.user = user;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public Date getDatePurschased() {
+        return datePurschased;
+    }
+
+    public void setDatePurschased(Date datePurschased) {
+        this.datePurschased = datePurschased;
+    }
+
+    public void changeStatus(String status) {
+        this.status = status;
     }
 }

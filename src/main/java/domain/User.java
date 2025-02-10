@@ -2,6 +2,7 @@ package domain;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
@@ -87,12 +88,16 @@ public class User {
         this.role = userRole;
     }
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.PERSIST)
     public List<Ticket> getTickets() {
         return tickets;
     }
 
     public void addTickets(Ticket ticket) {
         this.tickets.add(ticket);
+    }
+
+    public void login(String email, String password) {
+     // TODO
     }
 }
