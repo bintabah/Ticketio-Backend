@@ -131,7 +131,7 @@ public class Event {
         return tickets;
     }
 
-    public void addTicket(Ticket ticket) {
-        this.tickets.add(ticket);
+    public void setTickets(List<Ticket> tickets) {
+        this.tickets = tickets;
     }
 }

@@ -3,10 +3,12 @@ package domain;
 import java.util.List;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 
+@Entity
 public class User {
     private Long userId;
     private String name;
@@ -93,8 +95,8 @@ public class User {
         return tickets;
     }
 
-    public void addTickets(Ticket ticket) {
-        this.tickets.add(ticket);
+    public void setTickets(List<Ticket> userTickets) {
+        this.tickets = userTickets;
     }
 
     public void login(String email, String password) {
