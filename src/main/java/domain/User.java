@@ -2,10 +2,13 @@ package domain;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 
+@Entity
 public class User {
     private Long userId;
     private String name;
@@ -87,12 +90,20 @@ public class User {
         this.role = userRole;
     }
 
-    @OneToMany(mappedBy = "user")
+    @OneToMany(mappedBy = "user", cascade = CascadeType.PERSIST)
     public List<Ticket> getTickets() {
         return tickets;
     }
 
-    public void addTickets(Ticket ticket) {
+    public void setTickets(List<Ticket> userTickets) {
+        this.tickets = userTickets;
+    }
+
+    public void addTicket(Ticket ticket) {
         this.tickets.add(ticket);
+    }
+
+    public void login(String email, String password) {
+     // TODO
     }
 }
