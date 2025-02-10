@@ -99,6 +99,10 @@ public class User {
         this.tickets = userTickets;
     }
 
+    public void addTicket(Ticket ticket) {
+        this.tickets.add(ticket);
+    }
+
     public void login(String email, String password) {
      // TODO
     }
