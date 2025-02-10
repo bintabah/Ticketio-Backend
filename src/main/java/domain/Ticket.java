@@ -14,7 +14,7 @@ public class Ticket {
     private String noPlace;
     private String code;
     private String status;
-    private Date datePurschased;
+    private Date datePurchased;
 
 
     private Event event;
@@ -82,12 +82,12 @@ public class Ticket {
         this.status = status;
     }
 
-    public Date getDatePurschased() {
-        return datePurschased;
+    public Date getDatePurchased() {
+        return datePurchased;
     }
 
-    public void setDatePurschased(Date datePurschased) {
-        this.datePurschased = datePurschased;
+    public void setDatePurchased(Date datePurschased) {
+        this.datePurchased = datePurschased;
     }
 
     public void changeStatus(String status) {
