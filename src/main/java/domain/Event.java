@@ -1,9 +1,12 @@
 package domain;
 
+import java.util.List;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.GeneratedValue;
 
 @Entity
@@ -21,6 +24,7 @@ public class Event {
     private int popularity;
 
     private Artist artist;
+    private List<Ticket> tickets;
 
     public Event() {}
 
@@ -119,5 +123,14 @@ public class Event {
 
     public void setArtist(Artist artist) {
         this.artist = artist;
+    }
+
+    @OneToMany(mappedBy = "event")
+    public List<Ticket> getTickets() {
+        return tickets;
+    }
+
+    public void addTicket(Ticket ticket) {
+        this.tickets.add(ticket);
     }
 }
