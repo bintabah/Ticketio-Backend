@@ -23,9 +23,11 @@ public class Ticket {
     public Ticket() {
     }
 
-    public Ticket(String noPlace, String code) {
+    public Ticket(String noPlace, String code, String status, Date datePurchased) {
         this.noPlace = noPlace;
         this.code = code;
+        this.status = status;
+        this.datePurchased = datePurchased;
     }
 
     @Id

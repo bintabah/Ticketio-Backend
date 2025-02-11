@@ -2,9 +2,11 @@ package jpa;
 
 
 import java.util.Date;
+import java.util.List;
 
 import domain.Artist;
 import domain.Event;
+import domain.Ticket;
 import domain.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -29,6 +31,70 @@ public class JpaTest {
 			manager.persist(artist2);
 		}
 	}
+
+	private void createEvent() {
+		int numOfEvent = manager.createQuery("Select e From Event e", Event.class).getResultList().size();
+		if (numOfEvent == 0) {
+			List<Artist> artists = manager.createQuery("Select a From Artist a", Artist.class).getResultList();
+
+			Event event1 = new Event(null,"Concert de Hadja", new Date(), "Paris", 20.0, "Concert de Hadja à Paris", 1000, "En cours", 0);
+			Event event2 = new Event(null ,"Concert de Koffi", new Date(), "Paris", 20.0, "Concert de Koffi à Paris", 1000, "En cours", 0);
+
+			for (Artist artist : artists) {
+				if (artist.getName().equals("Hadja")) {
+					event1.setArtist(artist);
+				} else {
+					event2.setArtist(artist);
+				}
+			}
+			manager.persist(event1);
+			manager.persist(event2);
+		}
+	}
+
+	private void createUser() {
+		int numOfUser = manager.createQuery("Select u From User u", User.class).getResultList().size();
+		if (numOfUser == 0) {
+			User user1 = new User("Ali", "Traoré", "ali@example.com", "password123", "+225 01020304", "Client");
+            User user2 = new User("Mariam", "Diallo", "mariam@example.com", "securepass", "+224 56789012", "Client");
+
+            manager.persist(user1);
+            manager.persist(user2);
+		}
+	}
+
+	private void createTicket() {
+		int numOfTicket = manager.createQuery("Select t From Ticket t", Ticket.class).getResultList().size();
+		if (numOfTicket == 0) {
+			List<User> users = manager.createQuery("Select u From User u", User.class).getResultList();
+			List<Event> events = manager.createQuery("Select e From Event e", Event.class).getResultList();
+			java.sql.Date datePurchased = new java.sql.Date(new Date().getTime());
+
+			Ticket ticket1 = new Ticket("A1", "123456", "En cours", datePurchased);
+			Ticket ticket2 = new Ticket("A2", "654321", "En cours", datePurchased);
+			
+
+			for (User user : users) {
+				if (user.getName().equals("Ali")) {
+					ticket1.setUser(user);
+				} else {
+					ticket2.setUser(user);
+				}
+			}
+
+			for (Event event : events) {
+				if (event.getLabel().equals("Concert de Hadja")) {
+					ticket1.setEvent(event);
+				} else {
+					ticket2.setEvent(event);
+				}
+			}
+
+			manager.persist(ticket1);
+			manager.persist(ticket2);
+		}
+	}
+	
 	/**
 	 * @param args
 	 */
@@ -42,6 +108,9 @@ public class JpaTest {
 		try {
 
 			test.createArtist();
+			test.createEvent();
+			test.createUser();
+			test.createTicket();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
