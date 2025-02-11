@@ -16,7 +16,6 @@ public class Ticket {
     private String status;
     private Date datePurchased;
 
-
     private Event event;
     private User user;
 
