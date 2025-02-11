@@ -1,4 +1,29 @@
-/*C15*/SET SCHEMA PUBLIC
-DISCONNECT
-/*C14*/SET SCHEMA PUBLIC
+/*C1*/SET SCHEMA SYSTEM_LOBS
+INSERT INTO BLOCKS VALUES(0,2147483647,0)
+COMMIT
+/*C2*/SET SCHEMA PUBLIC
+create sequence Artist_SEQ start with 1 increment by 50
+create sequence Event_SEQ start with 1 increment by 50
+create sequence Ticket_SEQ start with 1 increment by 50
+create sequence User_SEQ start with 1 increment by 50
+create table Artist (id bigint not null, genre varchar(255), name varchar(255), primary key (id))
+create table Event (capacity integer not null, popularity integer not null, price float(53) not null, artist_id bigint, date timestamp(6), eventId bigint not null, description varchar(255), label varchar(255), place varchar(255), status varchar(255), primary key (eventId))
+create table Ticket (datePurchased date, event_id bigint, ticketId bigint not null, user_id bigint, code varchar(255), noplace varchar(255), status varchar(255), primary key (ticketId))
+create table User (userId bigint not null, contact varchar(255), email varchar(255), firstName varchar(255), name varchar(255), password varchar(255), role varchar(255), primary key (userId))
+alter table Event add constraint FKgqkg9mfj61epha39i7iq2q7xt foreign key (artist_id) references Artist
+alter table Ticket add constraint FKsotv3qctce5ggaewd002dd71s foreign key (event_id) references Event
+alter table Ticket add constraint FKm1xvucrvrnk55qhem8xmvju6h foreign key (user_id) references User
+INSERT INTO ARTIST VALUES(1,'Zouk','Hadja')
+INSERT INTO ARTIST VALUES(2,'Coup\u00e9-d\u00e9cal\u00e9','Koffi')
+INSERT INTO EVENT VALUES(1000,0,20.0E0,1,'2025-02-11 10:22:01.188000',1,'Concert de Hadja \u00e0 Paris','Concert de Hadja','Paris','En cours')
+INSERT INTO EVENT VALUES(1000,0,20.0E0,2,'2025-02-11 10:22:01.188000',2,'Concert de Koffi \u00e0 Paris','Concert de Koffi','Paris','En cours')
+INSERT INTO USER VALUES(1,'+225 01020304','ali@example.com','Traor\u00e9','Ali','password123','Client')
+INSERT INTO USER VALUES(2,'+224 56789012','mariam@example.com','Diallo','Mariam','securepass','Client')
+INSERT INTO TICKET VALUES('2025-02-11',1,1,1,'123456','A1','En cours')
+INSERT INTO TICKET VALUES('2025-02-11',2,2,2,'654321','A2','En cours')
+ALTER SEQUENCE PUBLIC.ARTIST_SEQ RESTART WITH 101
+ALTER SEQUENCE PUBLIC.EVENT_SEQ RESTART WITH 101
+ALTER SEQUENCE PUBLIC.USER_SEQ RESTART WITH 101
+ALTER SEQUENCE PUBLIC.TICKET_SEQ RESTART WITH 101
+COMMIT
 DISCONNECT
