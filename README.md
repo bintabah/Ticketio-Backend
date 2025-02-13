@@ -1,1 +1,1 @@
-# Template de projet pour le TP JPA 2021 UniR
+# TP JPA 2025 : Application de vente de tickets en ligne
