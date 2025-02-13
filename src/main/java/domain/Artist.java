@@ -10,7 +10,7 @@ import jakarta.persistence.OneToMany;
 
 @Entity
 public class Artist {
-    private Long id;
+    private Long artistId;
     private String name;
     private String genre;
     private List<Event> events;
@@ -26,11 +26,11 @@ public class Artist {
     @Id
     @GeneratedValue
 	public Long getId() {
-		return id;
+		return artistId;
 	}
 
-    public void setId(Long id) {
-        this.id = id;
+    public void setId(Long artistId) {
+        this.artistId = artistId;
     }
 
     public String getName() {
@@ -56,5 +56,9 @@ public class Artist {
 
     public void setEvents(List<Event> artistEvents) {
         this.events = artistEvents;
+    }
+
+    public void addEvent(Event event) {
+        this.events.add(event);
     }
 }

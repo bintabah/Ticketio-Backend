@@ -1,6 +1,7 @@
 package domain;
 
 import java.util.List;
+import java.util.Date;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -12,11 +13,9 @@ import jakarta.persistence.GeneratedValue;
 
 @Entity
 public class Event {
-
     private Long eventId;
-
     private String label;
-    private java.util.Date date;
+    private Date date;
     private String place;
     private double price;
     private String description;
@@ -29,9 +28,8 @@ public class Event {
 
     public Event() {}
 
-    public Event(Long eventId, String label, java.util.Date date, String place, double price,
+    public Event(String label, Date date, String place, double price,
                  String description, int capacity, String status, int popularity) {
-        this.eventId = eventId;
         this.label = label;
         this.date = date;
         this.place = place;
@@ -60,11 +58,11 @@ public class Event {
         this.label = label;
     }
 
-    public java.util.Date getDate() {
+    public Date getDate() {
         return date;
     }
 
-    public void setDate(java.util.Date date) {
+    public void setDate(Date date) {
         this.date = date;
     }
 
