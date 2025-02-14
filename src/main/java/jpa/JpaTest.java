@@ -7,6 +7,8 @@ import java.util.List;
 import domain.Artist;
 import domain.Event;
 import domain.Ticket;
+import domain.TicketLastMinute;
+import domain.TicketPremium;
 import domain.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
@@ -110,6 +112,39 @@ public class JpaTest {
 			manager.persist(ticket2);
 		}
 	}
+
+	private void createTicketPremiumAndLastMinute(){
+		int numOfTicketPremium = manager.createQuery("Select t From TicketPremium t", Ticket.class).getResultList().size();
+		int numOfTicketLastMinute = manager.createQuery("Select t From TicketLastMinute t", Ticket.class).getResultList().size();
+		if (numOfTicketPremium == 0 && numOfTicketLastMinute == 0) {
+			List<User> users = manager.createQuery("Select u From User u", User.class).getResultList();
+			List<Event> events = manager.createQuery("Select e From Event e", Event.class).getResultList();
+			java.sql.Date datePurchased = new java.sql.Date(new Date().getTime());
+
+			Ticket ticket1 = new TicketPremium( "A1", "123456", "En cours", datePurchased, "VIP123", 50.0);
+			Ticket ticket2 = new TicketLastMinute("A2", "654321", "En cours", datePurchased, 10.0);
+			
+
+			for (User user : users) {
+				if (user.getName().equals("Ali")) {
+					ticket1.setUser(user);
+				} else {
+					ticket2.setUser(user);
+				}
+			}
+
+			for (Event event : events) {
+				if (event.getLabel().equals("Concert de Hadja")) {
+					ticket1.setEvent(event);
+				} else {
+					ticket2.setEvent(event);
+				}
+			}
+
+			manager.persist(ticket1);
+			manager.persist(ticket2);
+		}
+	}
 	
 	/**
 	 * @param args
@@ -127,6 +162,7 @@ public class JpaTest {
 			test.createEvent();
 			test.createUser();
 			test.createTicket();
+			test.createTicketPremiumAndLastMinute();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
