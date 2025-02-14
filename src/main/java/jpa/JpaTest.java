@@ -113,6 +113,9 @@ public class JpaTest {
 		}
 	}
 
+	/**
+	 * Create ticket premium and last minute
+	 */
 	private void createTicketPremiumAndLastMinute(){
 		int numOfTicketPremium = manager.createQuery("Select t From TicketPremium t", Ticket.class).getResultList().size();
 		int numOfTicketLastMinute = manager.createQuery("Select t From TicketLastMinute t", Ticket.class).getResultList().size();
@@ -145,6 +148,11 @@ public class JpaTest {
 			manager.persist(ticket2);
 		}
 	}
+
+	private List<Object[]> listUpcomingEvents() {
+		return manager.createNamedQuery("Event.findUpcomingWithTicketCountAndArtists", Object[].class)
+             .getResultList();
+	}
 	
 	/**
 	 * @param args
@@ -163,6 +171,10 @@ public class JpaTest {
 			test.createUser();
 			test.createTicket();
 			test.createTicketPremiumAndLastMinute();
+			List<Object[]> events = test.listUpcomingEvents();
+			for (Object[] event : events) {
+				System.out.println("Event: " + event[0] + ", Artist: " + event[1] + ", Ticket count: " + event[2]);
+			}
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -173,8 +185,4 @@ public class JpaTest {
 		EntityManagerHelper.closeEntityManagerFactory();
 		System.out.println(".. done");
 	}
-
-
-
-
 }

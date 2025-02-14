@@ -8,13 +8,26 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import jakarta.persistence.GeneratedValue;
 
 @Entity
 /**
  * Event class
  */
+@Table(name = "Event")
+@NamedQuery(
+    name = "Event.findUpcomingWithTicketCountAndArtists",
+    query = "SELECT e, COUNT(t), GROUP_CONCAT(a.name, ' ', a.firstName) " +
+            "FROM Event e " +
+            "LEFT JOIN e.tickets t " +
+            "LEFT JOIN e.artists a " +
+            "WHERE e.date >= CURRENT_DATE " +
+            "GROUP BY e.eventId " +
+            "ORDER BY e.popularity DESC"
+)
 public class Event {
     private Long eventId;
     private String label;
