@@ -23,7 +23,7 @@ import jakarta.persistence.GeneratedValue;
     query = "SELECT e, COUNT(t), GROUP_CONCAT(a.name, ' ', a.firstName) " +
             "FROM Event e " +
             "LEFT JOIN e.tickets t " +
-            "LEFT JOIN e.artists a " +
+            "LEFT JOIN e.artist a " +
             "WHERE e.date >= CURRENT_DATE " +
             "GROUP BY e.eventId " +
             "ORDER BY e.popularity DESC"
