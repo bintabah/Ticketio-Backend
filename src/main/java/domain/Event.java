@@ -20,7 +20,7 @@ import jakarta.persistence.GeneratedValue;
 @Table(name = "Event")
 @NamedQuery(
     name = "Event.findUpcomingWithTicketCountAndArtists",
-    query = "SELECT e, COUNT(t), GROUP_CONCAT(a.name, ' ', a.firstName) " +
+    query = "SELECT e, COUNT(t), GROUP_CONCAT(a.name) " +
             "FROM Event e " +
             "LEFT JOIN e.tickets t " +
             "LEFT JOIN e.artist a " +
