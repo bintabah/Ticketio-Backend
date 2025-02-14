@@ -1,6 +1,0 @@
-jpa/EntityManagerHelper.class
-domain/User.class
-domain/Event.class
-domain/Artist.class
-domain/Ticket.class
-jpa/JpaTest.class

@@ -13,15 +13,23 @@ import domain.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 
+/**
+ * JpaTest class (including service to create entities)
+ */
 public class JpaTest {
-
-
 	private EntityManager manager;
 
+	/**
+	 * @param manager
+	 * Define the entity manager
+	 */
 	public JpaTest(EntityManager manager) {
 		this.manager = manager;
 	}
 
+	/**
+	 * Create artist
+	 */
 	private void createArtist() {
 		int numOfArtist = manager.createQuery("Select a From Artist a", Artist.class).getResultList().size();
 		System.out.println(numOfArtist);
@@ -34,15 +42,16 @@ public class JpaTest {
 		}
 	}
 
+	/**
+	 * Create event
+	 */
 	private void createEvent() {
 		int numOfEvent = manager.createQuery("Select e From Event e", Event.class).getResultList().size();
 		if (numOfEvent == 0) {
 			List<Artist> artists = manager.createQuery("Select a From Artist a", Artist.class).getResultList();
 
-			System.out.println("nb artist :"+artists.size());
-
-			Event event1 = new Event(null,"Concert de Hadja", new Date(), "Paris", 20.0, "Concert de Hadja à Paris", 1000, "En cours", 0);
-			Event event2 = new Event(null ,"Concert de Koffi", new Date(), "Paris", 20.0, "Concert de Koffi à Paris", 1000, "En cours", 0);
+			Event event1 = new Event("Concert de Hadja", new Date(), "Paris", 20.0, "Concert de Hadja à Paris", 1000, "En cours", 0);
+			Event event2 = new Event("Concert de Koffi", new Date(), "Paris", 20.0, "Concert de Koffi à Paris", 1000, "En cours", 0);
 
 			for (Artist artist : artists) {
 				if (artist.getName().equals("Hadja")) {
@@ -56,6 +65,9 @@ public class JpaTest {
 		}
 	}
 
+	/**
+	 * Create user
+	 */
 	private void createUser() {
 		int numOfUser = manager.createQuery("Select u From User u", User.class).getResultList().size();
 		if (numOfUser == 0) {
@@ -67,6 +79,9 @@ public class JpaTest {
 		}
 	}
 
+	/**
+	 * Create ticket
+	 */
 	private void createTicket() {
 		int numOfTicket = manager.createQuery("Select t From Ticket t", Ticket.class).getResultList().size();
 		if (numOfTicket == 0) {
@@ -77,7 +92,6 @@ public class JpaTest {
 			Ticket ticket1 = new Ticket("A1", "123456", "En cours", datePurchased);
 			Ticket ticket2 = new Ticket("A2", "654321", "En cours", datePurchased);
 			
-
 			for (User user : users) {
 				if (user.getName().equals("Ali")) {
 					ticket1.setUser(user);
