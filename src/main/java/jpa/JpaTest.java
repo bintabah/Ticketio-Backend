@@ -11,6 +11,11 @@ import domain.TicketPremium;
 import domain.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Join;
+import jakarta.persistence.criteria.JoinType;
+import jakarta.persistence.criteria.Root;
 
 /**
  * JpaTest class (including service to create entities)
@@ -162,6 +167,33 @@ public class JpaTest {
 	}
 
 	/**
+	 * Find upcoming events with ticket count and artists
+	 * 
+	 * @param em
+	 * @return
+	 */
+	public List<Object[]> findUpcomingWithTicketCountAndArtists(EntityManager em) {
+		CriteriaBuilder cb = em.getCriteriaBuilder();
+		CriteriaQuery<Object[]> cq = cb.createQuery(Object[].class);
+		Root<Event> event = cq.from(Event.class);
+
+		Join<Event, Ticket> tickets = event.join("tickets", JoinType.LEFT);
+		Join<Event, Artist> artist = event.join("artist", JoinType.LEFT);
+
+		cq.multiselect(
+				event,
+				cb.count(tickets),
+				cb.function("GROUP_CONCAT", String.class, artist.get("name"))
+		);
+
+		cq.where(cb.greaterThanOrEqualTo(event.get("date"), cb.currentDate()));
+		cq.groupBy(event.get("eventId"));
+		cq.orderBy(cb.desc(event.get("popularity")));
+		
+		return em.createQuery(cq).getResultList();
+	}
+
+	/**
 	 * @param args
 	 */
 	public static void main(String[] args) {
@@ -178,7 +210,8 @@ public class JpaTest {
 			test.createUser();
 			test.createTicket();
 			test.createTicketPremiumAndLastMinute();
-			List<Object[]> events = test.listUpcomingEvents();
+			//List<Object[]> events = test.listUpcomingEvents();
+			List<Object[]> events = test.findUpcomingWithTicketCountAndArtists(manager);
 			System.out.println("Upcoming events number: " + events.size());
 		} catch (Exception e) {
 			e.printStackTrace();
