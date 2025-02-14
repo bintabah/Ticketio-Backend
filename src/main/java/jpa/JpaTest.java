@@ -1,6 +1,5 @@
 package jpa;
 
-
 import java.util.Date;
 import java.util.List;
 
@@ -21,7 +20,7 @@ public class JpaTest {
 
 	/**
 	 * @param manager
-	 * Define the entity manager
+	 *                Define the entity manager
 	 */
 	public JpaTest(EntityManager manager) {
 		this.manager = manager;
@@ -50,8 +49,10 @@ public class JpaTest {
 		if (numOfEvent == 0) {
 			List<Artist> artists = manager.createQuery("Select a From Artist a", Artist.class).getResultList();
 
-			Event event1 = new Event("Concert de Hadja", new Date(), "Paris", 20.0, "Concert de Hadja à Paris", 1000, "En cours", 0);
-			Event event2 = new Event("Concert de Koffi", new Date(), "Paris", 20.0, "Concert de Koffi à Paris", 1000, "En cours", 0);
+			Event event1 = new Event("Concert de Hadja", new Date(), "Paris", 20.0, "Concert de Hadja à Paris", 1000,
+					"En cours", 0);
+			Event event2 = new Event("Concert de Koffi", new Date(), "Paris", 20.0, "Concert de Koffi à Paris", 1000,
+					"En cours", 0);
 
 			for (Artist artist : artists) {
 				if (artist.getName().equals("Hadja")) {
@@ -72,10 +73,10 @@ public class JpaTest {
 		int numOfUser = manager.createQuery("Select u From User u", User.class).getResultList().size();
 		if (numOfUser == 0) {
 			User user1 = new User("Ali", "Traoré", "ali@example.com", "password123", "+225 01020304", "Client");
-            User user2 = new User("Mariam", "Diallo", "mariam@example.com", "securepass", "+224 56789012", "Client");
+			User user2 = new User("Mariam", "Diallo", "mariam@example.com", "securepass", "+224 56789012", "Client");
 
-            manager.persist(user1);
-            manager.persist(user2);
+			manager.persist(user1);
+			manager.persist(user2);
 		}
 	}
 
@@ -91,7 +92,7 @@ public class JpaTest {
 
 			Ticket ticket1 = new Ticket("A1", "123456", "En cours", datePurchased);
 			Ticket ticket2 = new Ticket("A2", "654321", "En cours", datePurchased);
-			
+
 			for (User user : users) {
 				if (user.getName().equals("Ali")) {
 					ticket1.setUser(user);
@@ -116,17 +117,18 @@ public class JpaTest {
 	/**
 	 * Create ticket premium and last minute
 	 */
-	private void createTicketPremiumAndLastMinute(){
-		int numOfTicketPremium = manager.createQuery("Select t From TicketPremium t", Ticket.class).getResultList().size();
-		int numOfTicketLastMinute = manager.createQuery("Select t From TicketLastMinute t", Ticket.class).getResultList().size();
+	private void createTicketPremiumAndLastMinute() {
+		int numOfTicketPremium = manager.createQuery("Select t From TicketPremium t", Ticket.class).getResultList()
+				.size();
+		int numOfTicketLastMinute = manager.createQuery("Select t From TicketLastMinute t", Ticket.class)
+				.getResultList().size();
 		if (numOfTicketPremium == 0 && numOfTicketLastMinute == 0) {
 			List<User> users = manager.createQuery("Select u From User u", User.class).getResultList();
 			List<Event> events = manager.createQuery("Select e From Event e", Event.class).getResultList();
 			java.sql.Date datePurchased = new java.sql.Date(new Date().getTime());
 
-			Ticket ticket1 = new TicketPremium( "A1", "123456", "En cours", datePurchased, "VIP123", 50.0);
+			Ticket ticket1 = new TicketPremium("A1", "123456", "En cours", datePurchased, "VIP123", 50.0);
 			Ticket ticket2 = new TicketLastMinute("A2", "654321", "En cours", datePurchased, 10.0);
-			
 
 			for (User user : users) {
 				if (user.getName().equals("Ali")) {
@@ -149,16 +151,21 @@ public class JpaTest {
 		}
 	}
 
+	/**
+	 * List upcoming events
+	 * 
+	 * @return
+	 */
 	private List<Object[]> listUpcomingEvents() {
 		return manager.createNamedQuery("Event.findUpcomingWithTicketCountAndArtists", Object[].class)
-             .getResultList();
+				.getResultList();
 	}
-	
+
 	/**
 	 * @param args
 	 */
 	public static void main(String[] args) {
-			EntityManager manager = EntityManagerHelper.getEntityManager();
+		EntityManager manager = EntityManagerHelper.getEntityManager();
 
 		JpaTest test = new JpaTest(manager);
 
@@ -172,16 +179,13 @@ public class JpaTest {
 			test.createTicket();
 			test.createTicketPremiumAndLastMinute();
 			List<Object[]> events = test.listUpcomingEvents();
-			for (Object[] event : events) {
-				System.out.println("Event: " + event[0] + ", Artist: " + event[1] + ", Ticket count: " + event[2]);
-			}
+			System.out.println("Upcoming events number: " + events.size());
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 		tx.commit();
 
-			
-   	 manager.close();
+		manager.close();
 		EntityManagerHelper.closeEntityManagerFactory();
 		System.out.println(".. done");
 	}
