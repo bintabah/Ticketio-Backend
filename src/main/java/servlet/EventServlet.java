@@ -2,20 +2,25 @@ package servlet;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 import dao.EventDao;
+import domain.Artist;
 import domain.Event;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
+import jpa.EntityManagerHelper;
 
 @WebServlet(name = "events",
 urlPatterns = {"/events"})
 /**
  * MyServlet class
  */ 
-public class ListEvent extends HttpServlet {
+public class EventServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
     private EventDao eventDao;
 
@@ -91,6 +96,24 @@ public class ListEvent extends HttpServlet {
      * Define the doPost method
      */
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        super.doPost(request, response);
+        String label = request.getParameter("label");
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        Date date = null;
+        try {
+            date = sdf.parse(request.getParameter("date"));
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        String place = request.getParameter("place");
+        Double price = Double.parseDouble(request.getParameter("price"));
+        String description = request.getParameter("description");
+        int capacity = Integer.parseInt(request.getParameter("capacity"));
+        String status = request.getParameter("status");
+        int popularity = Integer.parseInt(request.getParameter("popularity"));
+
+        Event event = new Event(label, date, place, price, description, capacity, status, popularity);
+        event.setArtist(new Artist());
+        eventDao.createEvent(event);
+        response.sendRedirect("events");
     }
 }
