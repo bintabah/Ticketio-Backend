@@ -161,7 +161,7 @@ public class JpaTest {
 	 * 
 	 * @return
 	 */
-	private List<Object[]> listUpcomingEvents() {
+	public List<Object[]> listUpcomingEvents() {
 		return manager.createNamedQuery("Event.findUpcomingWithTicketCountAndArtists", Object[].class)
 				.getResultList();
 	}
