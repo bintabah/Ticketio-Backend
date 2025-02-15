@@ -73,7 +73,7 @@ public class ListEvent extends HttpServlet {
             out.println("<td>" + event.getCapacity() + "</td>");
             out.println("<td>" + event.getPopularity() + "</td>");
             out.println("<td>" + event.getTickets().size() + "</td>");
-            out.println("<td>" + event.getArtist() + "</td>");
+            out.println("<td>" + event.getArtist().getName() + "</td>");
             out.println("</tr>");
         }
         
