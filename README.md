@@ -27,9 +27,9 @@
 ---
 
 ## **3. How to Start the Project**
-### **Prerequisites**
-- **Java 17**, **Maven**, **MySQL**.
-- **Required tools** : Web browser, VSCode, PhpMyAdmin  
+### **⚠️ Prerequisites**
+- **Java 17**, **Maven**, **MySQL (If prefered as DBSM)**.
+- **Required tools** : **Web browser**, **VSCode** (or another editor), **PhpMyAdmin** (if you prefer MySQL DBMS) 
 
 ### **Installation and Execution**
 #### **1️⃣ Clone the project**
@@ -39,7 +39,7 @@ cd tpjpa2024
 ```
 
 #### **2️⃣ Start the database (JDBC/MySQL)**
-##### JDBC
+##### 🔘 JDBC
 ###### The database server
 ```sh
 sudo ./run-hsqldb-server.sh
@@ -50,21 +50,24 @@ sudo ./run-hsqldb-server.sh
 sudo ./show-hsqldb.sh
 ```
 
-##### MySQL
-- Open PhpMyAdmin (after starting it in Xampp for eg) in the browser on the default port 3306 (or change the port number in the persistence.xml file)
-- Create the db "base_hbah"
-- Edit the persistence.xml to match with yout PhpMyAdmin's credentials
+##### 🔘 MySQL
+- **Open PhpMyAdmin** (after starting it in Xampp for eg) in the browser on the default port 3306 (or change the port number in the persistence.xml file)
+- Create the db "**base_hbah**"
+- **Edit the persistence.xml** to match with your PhpMyAdmin's credentials
 
 #### **3️⃣ Run the backend**
 ```sh
+# Clean and install dependencies written in the pom.xml
 mvn clean install
+
+# Then, run the RestServer.java file located in the project
+
+# To access the project in your browser
 mvn jetty:run
 ```
-Run the RestServer java file.
 
 #### **4️⃣ Access the API**
-- **URL** : http://localhost:8080/api/...
-- **API Documentation** : ([Swagger](http://localhost:8080/api/))
+- **API Documentation** : http://localhost:8080/api/
 
 ## **4. Next Steps**
 
@@ -76,6 +79,6 @@ Run the RestServer java file.
 
 📌 **Additional Information**
 
-👥 **Team Members** : [AGBAHOLOU Romaric Armel], [BAH Hadja Sory Binta]  
-👨‍🏫 **Project Supervisor** : [Aymeric Blot]  
-📂 **Git Repository URL** : [https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024]
+👥 **Team Members** : [AGBAHOLOU Romaric Armel](https://gitlab2.istic.univ-rennes1.fr/ragbaholou), [BAH Hadja Sory Binta](https://gitlab2.istic.univ-rennes1.fr/hbah)  
+👨‍🏫 **Project Supervisor** : [Aymeric Blot](https://gitlab2.istic.univ-rennes1.fr/ayblot)
+📂 **Git Repository URL** : https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024
