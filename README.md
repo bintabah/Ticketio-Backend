@@ -26,7 +26,7 @@
 
 ### ⏳ **Next Steps (TP 5 in Progress):**  
 - Implement **a REST architecture with JAX-RS** and expose services via endpoints.  
-- Test these REST services using **Postman** to ensure proper interaction with the database.  
+- Test these REST services using **Postman/Insomnia** to ensure proper interaction with the database.  
 - Integrate **Swagger/OpenAPI** to automatically generate API documentation.  
 ---
 
@@ -47,7 +47,7 @@
 ❌ **What is not working yet** :
 - **API REST not implemented yet:**  
   - No **exposed JPA services via REST** at this stage.  
-  - Endpoints **have not been tested with Postman** yet.  
+  - Endpoints **have not been tested with Postman/Insomnia** yet.  
 - **API documentation missing:**  
   - **Swagger/OpenAPI** has not been integrated yet.  
 - **Performance optimization pending:**  
@@ -59,7 +59,8 @@ During the development process, we mainly encountered configuration-related issu
 
 - **Machine configuration issues** 🖥️  
   - We faced some difficulties setting up our development environments due to system-specific configurations.  
-  - **Solution:** We resolved these issues by carefully checking dependencies, ensuring proper Java and Maven installations, and aligning our database configurations.  
+  - **Solution:** We resolved these issues by carefully checking dependencies, ensuring proper Java and Maven installations, and aligning our database configurations.
+  - Perspective: We're thinking to setup our dev environment into a Docker Container to simplify the portability and the executability  
 
 - **Unavailable university database link** ❌  
   - The provided link (`http://anteros.istic.univ-rennes1.fr`) was not accessible, preventing us from connecting to the university’s MySQL database.  
