@@ -10,7 +10,7 @@
 - [ ] Deployment  
 
 📢 **Progress Details** :  
-> We worked on **TP 2 to 5**, and the project is **ready for testing**.  
+> We worked on **TP 2 to 5**, and the project is **ready for testing**.
 
 ### ✅ **Completed and Ready for Testing:**  
 - **Business Model Completed:**  
@@ -18,11 +18,11 @@
   - Inheritance is implemented for **tickets**.  
   - Named queries and **Criteria Queries** are integrated.  
 - **Database Connection:**  
-  - The application is successfully connected to a **local MySQL database**.  
-  - Queries on the database are executing correctly.  
-  - A **service class** is implemented to populate the database.  
-- **Servlets Integration:**  
-  - Servlets are successfully integrated and allow **data insertion and retrieval** through **DAO**.  
+  - The application is successfully connected to a **local MySQL database**.
+  - Queries on the database are executing correctly.
+  - A **service class** is implemented to populate the database.
+- **Servlets Integration:**
+  - Servlets are successfully integrated and allow **data insertion and retrieval** through **DAO**.
 
 ### ⏳ **Next Steps (TP 5 in Progress):**  
 - Implement **a REST architecture with JAX-RS** and expose services via endpoints.  
@@ -125,5 +125,5 @@ mvn jetty:run
 📌 **Additional Information**
 
 👥 **Team Members** : [AGBAHOLOU Romaric Armel](https://gitlab2.istic.univ-rennes1.fr/ragbaholou), [BAH Hadja Sory Binta](https://gitlab2.istic.univ-rennes1.fr/hbah)  
-👨‍🏫 **Project Supervisor** : [Aymeric Blot](https://gitlab2.istic.univ-rennes1.fr/ayblot)
-📂 **Git Repository URL** : https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024
+👨‍🏫 **Project Supervisor** : [Aymeric Blot](https://gitlab2.istic.univ-rennes1.fr/ayblot)    
+📂 **Git Repository URL** : https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024  
