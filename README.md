@@ -10,19 +10,63 @@
 - [ ] Deployment  
 
 📢 **Progress Details** :  
-> (Describe exactly where you are, which parts of the code are completed and ready for testing, and what is still in progress.)  
+> We worked on **TP 2 to 5**, and the project is **ready for testing**.  
 
+### ✅ **Completed and Ready for Testing:**  
+- **Business Model Completed:**  
+  - All **JPA entities** are created with proper relationships.  
+  - Inheritance is implemented for **tickets**.  
+  - Named queries and **Criteria Queries** are integrated.  
+- **Database Connection:**  
+  - The application is successfully connected to a **local MySQL database**.  
+  - Queries on the database are executing correctly.  
+  - A **service class** is implemented to populate the database.  
+- **Servlets Integration:**  
+  - Servlets are successfully integrated and allow **data insertion and retrieval** through **DAO**.  
+
+### ⏳ **Next Steps (TP 5 in Progress):**  
+- Implement **a REST architecture with JAX-RS** and expose services via endpoints.  
+- Test these REST services using **Postman** to ensure proper interaction with the database.  
+- Integrate **Swagger/OpenAPI** to automatically generate API documentation.  
 ---
 
 ## **2. Working Features and Issues**
 ✅ **What works** :
-- (List of completed and fully functional features.)  
+- **JPA & Database Management:**  
+  - All **JPA entities** and their relationships are correctly set up.  
+  - The **MySQL database** is successfully connected and operational.  
+  - A **service class** is implemented to initialize and populate the database.  
+- **Queries & Transactions:**  
+  - Successful execution of **JPA queries** (CRUD, named queries, Criteria Queries).  
+  - **Inheritance management** is implemented for tickets with different strategies tested.  
+- **Servlets Integration:**  
+  - **Functional servlets** allow inserting and retrieving data via **DAO**.  
+  - **HTML forms** are connected to servlets, enabling data submission and display.  
+  - **Jetty server** is configured and running correctly.   
 
 ❌ **What is not working yet** :
-- (List of features still under development or facing issues.)  
+- **API REST not implemented yet:**  
+  - No **exposed JPA services via REST** at this stage.  
+  - Endpoints **have not been tested with Postman** yet.  
+- **API documentation missing:**  
+  - **Swagger/OpenAPI** has not been integrated yet.  
+- **Performance optimization pending:**  
+  - **Potential lazy loading issues** have not been tested yet. 
 
-💡 **Challenges and Possible Solutions** :
-- (Briefly describe the difficulties encountered and potential solutions.)  
+### 💡 **Challenges and Possible Solutions**  
+
+During the development process, we mainly encountered configuration-related issues rather than implementation problems. The main challenges were:  
+
+- **Machine configuration issues** 🖥️  
+  - We faced some difficulties setting up our development environments due to system-specific configurations.  
+  - **Solution:** We resolved these issues by carefully checking dependencies, ensuring proper Java and Maven installations, and aligning our database configurations.  
+
+- **Unavailable university database link** ❌  
+  - The provided link (`http://anteros.istic.univ-rennes1.fr`) was not accessible, preventing us from connecting to the university’s MySQL database.  
+  - **Solution:** As a workaround, we decided to set up a **local MySQL database** to proceed with the project.  
+
+Apart from these configuration-related difficulties, the overall implementation of JPA, Servlets, and database interactions went smoothly. Now, the next step is to finalize the REST API integration and ensure proper documentation with OpenAPI. 🚀  
+
 
 ---
 
