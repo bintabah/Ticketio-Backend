@@ -2,56 +2,49 @@
 
 ## **1. Current Progress**
 📌 **Current Status** :
-- [ ] Project initialization  
-- [ ] Environment setup  
-- [ ] Database connection  
-- [ ] Development of initial features  
+- [x] Project initialization  
+- [x] Environment setup  
+- [x] Database connection  
+- [x] JPA & Servlets implementation  
+- [ ] REST API development  
 - [ ] Testing and validation  
 - [ ] Deployment  
 
-📢 **Progress Details** :  
-> We worked on **TP 2 to 5**, and the project is **ready for testing**.
 
-### ✅ **Completed and Ready for Testing:**  
-- **Business Model Completed:**  
-  - All **JPA entities** are created with proper relationships.  
-  - Inheritance is implemented for **tickets**.  
-  - Named queries and **Criteria Queries** are integrated.  
-- **Database Connection:**  
-  - The application is successfully connected to a **local MySQL database**.
-  - Queries on the database are executing correctly.
-  - A **service class** is implemented to populate the database.
-- **Servlets Integration:**
-  - Servlets are successfully integrated and allow **data insertion and retrieval** through **DAO**.
-
-### ⏳ **Next Steps (TP 5 in Progress):**  
-- Implement **a REST architecture with JAX-RS** and expose services via endpoints.  
-- Test these REST services using **Postman/Insomnia** to ensure proper interaction with the database.  
-- Integrate **Swagger/OpenAPI** to automatically generate API documentation.  
+📢 **Progress Details** :    
+> We have completed the foundational setup, including database integration, JPA configuration, and servlet-based data handling. The project is currently **in progress**, with REST API development and documentation as the next major milestones.
 ---
 
 ## **2. Working Features and Issues**
-✅ **What works** :
+
+  ✅ **What works** :
 - **JPA & Database Management:**  
-  - All **JPA entities** and their relationships are correctly set up.  
+  - All **JPA entities** are correctly set up with proper relationships.  
+  - **Inheritance is implemented for tickets** with different strategies tested.   
   - The **MySQL database** is successfully connected and operational.  
   - A **service class** is implemented to initialize and populate the database.  
+
 - **Queries & Transactions:**  
-  - Successful execution of **JPA queries** (CRUD, named queries, Criteria Queries).  
-  - **Inheritance management** is implemented for tickets with different strategies tested.  
+  - Successful execution of **CRUD operations**, **named queries**, and **Criteria Queries**.  
+
 - **Servlets Integration:**  
-  - **Functional servlets** allow inserting and retrieving data via **DAO**.  
+  - **Functional servlets** allow **data insertion and retrieval** through **DAO**.  
   - **HTML forms** are connected to servlets, enabling data submission and display.  
   - **Jetty server** is configured and running correctly.   
 
 ❌ **What is not working yet** :
-- **API REST not implemented yet:**  
-  - No **exposed JPA services via REST** at this stage.  
+- **REST API not implemented yet:**  
+  - No **JPA services are exposed via REST** at this stage.  
   - Endpoints **have not been tested with Postman/Insomnia** yet.  
 - **API documentation missing:**  
   - **Swagger/OpenAPI** has not been integrated yet.  
 - **Performance optimization pending:**  
-  - **Potential lazy loading issues** have not been tested yet. 
+  - **Potential lazy loading issues** have not been tested yet.  
+
+  ### ⏳ **Next Steps (TP 5 in Progress):**  
+- Implement **a REST architecture with JAX-RS** and expose services via endpoints.  
+- Test these REST services using **Postman/Insomnia** to ensure proper interaction with the database.  
+- Integrate **Swagger/OpenAPI** to automatically generate API documentation.  
 
 ### 💡 **Challenges and Possible Solutions**  
 
