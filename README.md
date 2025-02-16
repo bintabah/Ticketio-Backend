@@ -1,4 +1,4 @@
-# **Progress Report - [Ticketio] Online ticket sales application**
+# **Progress Report - [Ticketio]**
 
 ## **1. Current Progress**
 📌 **Current Status** :
@@ -29,7 +29,7 @@
 ## **3. How to Start the Project**
 ### **Prerequisites**
 - **Java 17**, **Maven**, **MySQL**.
-- **Required tools** : (Web browser, VSCode, PhpMyAdmin)  
+- **Required tools** : Web browser, VSCode, PhpMyAdmin  
 
 ### **Installation and Execution**
 #### **1️⃣ Clone the project**
@@ -38,7 +38,8 @@ git clone https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024.git
 cd tpjpa2024
 ```
 
-#### **2️⃣ Start the database**
+#### **2️⃣ Start the database (JDBC/MySQL)**
+- JDBC
 ##### The database server
 ```sh
 sudo ./run-hsqldb-server.sh
@@ -48,6 +49,12 @@ sudo ./run-hsqldb-server.sh
 ```sh
 sudo ./show-hsqldb.sh
 ```
+
+- MySQL
+##### The database server
+- Open PhpMyAdmin (after starting it in Xampp for eg) in the browser on the default port 3306 (or change the port number in the persistence.xml file)
+- Create the db "base_hbah"
+- Edit the persistence.xml to match with yout PhpMyAdmin's credentials
 
 #### **3️⃣ Run the backend**
 ```sh
