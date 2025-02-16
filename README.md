@@ -39,19 +39,18 @@ cd tpjpa2024
 ```
 
 #### **2️⃣ Start the database (JDBC/MySQL)**
-- JDBC
-##### The database server
+##### JDBC
+###### The database server
 ```sh
 sudo ./run-hsqldb-server.sh
 ```
 
-##### The database viewer
+###### The database viewer
 ```sh
 sudo ./show-hsqldb.sh
 ```
 
-- MySQL
-##### The database server
+##### MySQL
 - Open PhpMyAdmin (after starting it in Xampp for eg) in the browser on the default port 3306 (or change the port number in the persistence.xml file)
 - Create the db "base_hbah"
 - Edit the persistence.xml to match with yout PhpMyAdmin's credentials
