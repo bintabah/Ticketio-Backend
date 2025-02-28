@@ -7,7 +7,7 @@ import org.glassfish.jersey.servlet.ServletContainer;
 
 import java.util.logging.Logger;
 
-public class RestServeur {
+public class RestServer {
 
     public static void main(String[] args) throws Exception {
         int port = 8081;
@@ -25,11 +25,11 @@ public class RestServeur {
         servletHolder.setInitParameter("jakarta.ws.rs.Application", "serveur.ApplicationRest");
         
         servletHolder.setInitParameter("jersey.config.server.provider.packages", "package.avec.tes.resources");
-        context.addServlet(servletHolder, "/api/*");
+        context.addServlet(servletHolder, "/*");
 
         // Démarrer le serveur Jetty
         server.start();
-        Logger.getLogger(RestServeur.class.getName()).info("✅ Server started on http://localhost:" + port + "/api");
+        Logger.getLogger(RestServer.class.getName()).info("✅ Server started on http://localhost:" + port + "/");
         server.join();
     }
 }

@@ -5,7 +5,7 @@ import java.util.Set;
 
 import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;
-import ressources.UserRessource;
+import resources.UserResource;
 
 @ApplicationPath("/api")
 /**
@@ -17,7 +17,7 @@ public class ApplicationRest extends Application{
     public Set<Class<?>> getClasses() {
 
         final Set<Class<?>> resources = new HashSet<Class<?>>();
-        resources.add(UserRessource.class);
+        resources.add(UserResource.class);
         
         return resources;
     }
