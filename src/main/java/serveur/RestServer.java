@@ -17,14 +17,15 @@ public class RestServer {
 
         // Configuration du contexte Servlet
         ServletContextHandler context = new ServletContextHandler(ServletContextHandler.SESSIONS);
-        context.setContextPath("/");
         server.setHandler(context);
 
         // Enregistrement de Jersey (JAX-RS) comme servlet
         ServletHolder servletHolder = new ServletHolder(new ServletContainer());
         servletHolder.setInitParameter("jakarta.ws.rs.Application", "serveur.ApplicationRest");
-        
-        servletHolder.setInitParameter("jersey.config.server.provider.packages", "package.avec.tes.resources");
+
+        servletHolder.setInitParameter("jersey.config.server.provider.classnames", 
+        "io.swagger.v3.jaxrs2.integration.resources.OpenApiResource");
+
         context.addServlet(servletHolder, "/*");
 
         // Démarrer le serveur Jetty

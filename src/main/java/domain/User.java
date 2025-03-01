@@ -2,6 +2,8 @@ package domain;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -21,7 +23,8 @@ public class User {
     private String password;
     private String contact;
     private String role;
-
+    
+    @JsonIgnore
     private List<Ticket> tickets;
 
     /**

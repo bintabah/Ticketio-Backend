@@ -3,11 +3,14 @@ package serveur;
 import java.util.HashSet;
 import java.util.Set;
 
+import io.swagger.v3.jaxrs2.integration.resources.OpenApiResource;
 import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;
+import resources.Artistresource;
+import resources.SwaggerResource;
 import resources.UserResource;
 
-@ApplicationPath("/api")
+@ApplicationPath("/")
 /**
  * ApplicationRest class
  */
@@ -18,6 +21,9 @@ public class ApplicationRest extends Application{
 
         final Set<Class<?>> resources = new HashSet<Class<?>>();
         resources.add(UserResource.class);
+        resources.add(Artistresource.class);
+        resources.add(OpenApiResource.class);
+        resources.add(SwaggerResource.class);
         
         return resources;
     }
