@@ -7,7 +7,9 @@ import io.swagger.v3.jaxrs2.integration.resources.OpenApiResource;
 import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;
 import resources.Artistresource;
+import resources.EventResource;
 import resources.SwaggerResource;
+import resources.TicketResource;
 import resources.UserResource;
 
 @ApplicationPath("/")
@@ -24,6 +26,8 @@ public class ApplicationRest extends Application{
         resources.add(Artistresource.class);
         resources.add(OpenApiResource.class);
         resources.add(SwaggerResource.class);
+        resources.add(EventResource.class);
+        resources.add(TicketResource.class);
         
         return resources;
     }
