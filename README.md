@@ -66,14 +66,36 @@ Apart from these configuration-related difficulties, the overall implementation 
 
 ## **3. How to Start the Project**
 ### **⚠️ Prerequisites**
+- **Docker 🐳**
+- **Required tools** : **Web browser** & **VSCode** (or another editor)
+
+**PhpMyAdmin** (if you prefer MySQL DBMS) 
+
 - **Java 17**, **Maven**, **MySQL (If prefered as DBSM)**.
-- **Required tools** : **Web browser**, **VSCode** (or another editor), **PhpMyAdmin** (if you prefer MySQL DBMS) 
 
 ### **Installation and Execution**
 #### **1️⃣ Clone the project**
 ```sh
 git clone https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024.git
 cd tpjpa2024
+```
+
+#### **2️⃣ Setup the environment**
+> ⚠️ : These configs are better if you use VSCode
+
+Open the project in your VSCode and open a terminal
+```sh
+# Go into the folder .devcontainter with terminal
+cd .devcontainer
+
+# Build the container of the project
+docker compose 
+```
+
+#### Docker
+###### The database server
+```sh
+sudo ./run-hsqldb-server.sh
 ```
 
 #### **2️⃣ Start the database (JDBC/MySQL)**
