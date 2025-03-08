@@ -3,7 +3,6 @@ package dto;
 import domain.Event;
 
 public class EventDto {
-    private Long eventId;
     private String label;
     private String date;
     private String place;
@@ -15,7 +14,6 @@ public class EventDto {
     private Long artistId;
 
     public EventDto(Event event) {
-        this.eventId = event.getEventId();
         this.label = event.getLabel();
         this.date = event.getDate().toString(); 
         this.place = event.getPlace();
@@ -26,8 +24,7 @@ public class EventDto {
         this.popularity = event.getPopularity();
         this.artistId = event.getArtist() != null ? event.getArtist().getId() : null;
     }
-
-    public Long getEventId() { return eventId; }
+    
     public String getLabel() { return label; }
     public String getDate() { return date; }
     public String getPlace() { return place; }

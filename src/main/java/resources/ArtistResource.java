@@ -19,25 +19,22 @@ import jakarta.ws.rs.core.Response;
 
 @Path("/artists")
 @Produces("application/json")
-@Tag(name = "Artistes", description = "API pour gérer les artistes")
 @Consumes(MediaType.APPLICATION_JSON)
-public class Artistresource {
+@Tag(name = "Artistes", description = "API pour gérer les artistes")
+public class ArtistResource {
     private ArtistDao artistDao = new ArtistDao();
-    @GET
-    @Operation(
-    summary = "Récupérer la liste des artistes",
-    description = "Retourne tous les artistes enregistrés dans la base de données",
-    responses = {
-        @ApiResponse(responseCode = "200", description = "Liste des artistes récupérée avec succès"),
-        @ApiResponse(responseCode = "500", description = "Erreur serveur")
-    }
-)
-    public List<ArtistDto> getAllArtists() {
 
+    @GET
+    @Operation(summary = "Récupérer la liste des artistes", description = "Retourne tous les artistes enregistrés dans la base de données", responses = {
+            @ApiResponse(responseCode = "200", description = "Liste des artistes récupérée avec succès"),
+            @ApiResponse(responseCode = "500", description = "Erreur serveur")
+    })
+    public List<ArtistDto> getAllArtists() {
         List<Artist> artists = artistDao.getAllArtists();
+
         return artists.stream()
-                      .map(ArtistDto::new)
-                      .collect(Collectors.toList());
+                .map(ArtistDto::new)
+                .collect(Collectors.toList());
     }
 
     @POST
@@ -45,6 +42,7 @@ public class Artistresource {
     @ApiResponse(responseCode = "201", description = "Artiste ajouté")
     public Response createArtist(Artist artist) {
         artistDao.saveArtist(artist);
+
         return Response.status(Response.Status.CREATED).entity(new ArtistDto(artist)).build();
     }
 }

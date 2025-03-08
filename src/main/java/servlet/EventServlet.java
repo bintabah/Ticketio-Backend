@@ -13,8 +13,6 @@ import domain.Event;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
-import jpa.EntityManagerHelper;
-
 @WebServlet(name = "events",
 urlPatterns = {"/events"})
 /**
@@ -113,7 +111,7 @@ public class EventServlet extends HttpServlet {
 
         Event event = new Event(label, date, place, price, description, capacity, status, popularity);
         event.setArtist(new Artist());
-        eventDao.createEvent(event);
+        eventDao.saveEvent(event);
         response.sendRedirect("events");
     }
 }

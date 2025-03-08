@@ -6,15 +6,29 @@ import domain.Artist;
 import jakarta.persistence.EntityManager;
 import jpa.EntityManagerHelper;
 
+/**
+ * ArtistDao class
+ */
 public class ArtistDao {
+    /**
+     * Return a list of artists
+     */
     public List<Artist> getAllArtists() {
         return EntityManagerHelper.getEntityManager().createQuery("Select a From Artist a", Artist.class).getResultList();
     }
 
+    /**
+     * Get an artist by its ID
+     * @param id
+     * @return Return the artist
+     */
     public Artist getArtistById(Long id) {
         return EntityManagerHelper.getEntityManager().find(Artist.class, id);
     }
 
+    /**
+     * Save a new artist in the database
+     */
     public void saveArtist(Artist artist) {
         EntityManager em = EntityManagerHelper.getEntityManager();
         EntityManagerHelper.beginTransaction();
@@ -22,6 +36,9 @@ public class ArtistDao {
         EntityManagerHelper.commit();
     }
 
+    /**
+     * Delete an artist by its ID
+     */
     public void deleteArtist(Long id) {
         EntityManager em = EntityManagerHelper.getEntityManager();
         EntityManagerHelper.beginTransaction();

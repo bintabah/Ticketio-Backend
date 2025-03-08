@@ -6,10 +6,12 @@ import domain.Ticket;
 import jpa.EntityManagerHelper;
 import jakarta.persistence.EntityManager;
 
+/**
+ * TicketDao class
+ */
 public class TicketDao {
-
     /**
-     * Retourne tous les tickets.
+     * Return a list of tickets
      */
     public List<Ticket> getAllTickets() {
         return EntityManagerHelper.getEntityManager()
@@ -18,14 +20,16 @@ public class TicketDao {
     }
 
     /**
-     * Récupère un ticket par son ID.
+     * Get a ticket by its ID
+     * @param id
+     * @return Return the ticket
      */
     public Ticket getTicketById(Long id) {
         return EntityManagerHelper.getEntityManager().find(Ticket.class, id);
     }
 
     /**
-     * Sauvegarde un nouveau ticket en base.
+     * Save a new ticket in the database
      */
     public void saveTicket(Ticket ticket) {
         EntityManager em = EntityManagerHelper.getEntityManager();
@@ -35,7 +39,7 @@ public class TicketDao {
     }
 
     /**
-     * Supprime un ticket par ID.
+     * Delete a ticket by its ID
      */
     public void deleteTicket(Long id) {
         EntityManager em = EntityManagerHelper.getEntityManager();

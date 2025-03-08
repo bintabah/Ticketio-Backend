@@ -35,7 +35,7 @@ public class EventResource {
     @Operation(summary = "Créer un événement", description = "Crée un nouvel événement")
     @ApiResponse(responseCode = "201", description = "Événement créé")
     public Response createEvent(Event event) {
-        eventDao.createEvent(event);
+        eventDao.saveEvent(event);
         return Response.status(Response.Status.CREATED).entity(new EventDto(event)).build();
     }
 }

@@ -3,8 +3,6 @@ package resources;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-
 import dao.UserDao;
 import dto.UserDto;
 import domain.User;
@@ -70,5 +68,4 @@ private UserDao userDao = new UserDao();
         userDao.deleteUser(id);
         return Response.status(Response.Status.NO_CONTENT).build();
     }
-    
 }
