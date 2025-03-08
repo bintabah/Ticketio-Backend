@@ -16,7 +16,7 @@ public class RestServer {
         ServletContextHandler context = new ServletContextHandler(ServletContextHandler.SESSIONS);
         server.setHandler(context);
         ServletHolder servletHolder = new ServletHolder(new ServletContainer());
-        servletHolder.setInitParameter("jakarta.ws.rs.Application", "serveur.ApplicationRest");
+        servletHolder.setInitParameter("jakarta.ws.rs.Application", "server.ApplicationRest");
 
         servletHolder.setInitParameter("jersey.config.server.provider.classnames", 
         "io.swagger.v3.jaxrs2.integration.resources.OpenApiResource");
