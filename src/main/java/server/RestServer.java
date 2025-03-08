@@ -23,7 +23,7 @@ public class RestServer {
 
         context.addServlet(servletHolder, "/*");
         server.start();
-        Logger.getLogger(RestServer.class.getName()).info("Server started on http://localhost:" + port + "/");
+        Logger.getLogger(RestServer.class.getName()).info("Server started on http://localhost:" + port + "/api");
         server.join();
     }
 }
