@@ -30,21 +30,18 @@
 - **Servlets Integration:**  
   - **Functional servlets** allow **data insertion and retrieval** through **DAO**.  
   - **HTML forms** are connected to servlets, enabling data submission and display.  
-  - **Jetty server** is configured and running correctly.   
+  - **Jetty server** is configured and running correctly.  
+
+- **API documentation:**  
+  - **Swagger/OpenAPI** has been integrated successfully (http://0.0.0.0:8081/openapi.json).   
+
+- **REST API is implemented:**
+  - JPA services are exposes via REST with JaxR-RS
+  - Endpoints **have been tested with Insomnia**. 
 
 ❌ **What is not working yet** :
-- **REST API not implemented yet:**  
-  - No **JPA services are exposed via REST** at this stage.  
-  - Endpoints **have not been tested with Postman/Insomnia** yet.  
-- **API documentation missing:**  
-  - **Swagger/OpenAPI** has not been integrated yet.  
 - **Performance optimization pending:**  
   - **Potential lazy loading issues** have not been tested yet.  
-
-  ### ⏳ **Next Steps (TP 5 in Progress):**  
-- Implement **a REST architecture with JAX-RS** and expose services via endpoints.  
-- Test these REST services using **Postman/Insomnia** to ensure proper interaction with the database.  
-- Integrate **Swagger/OpenAPI** to automatically generate API documentation.  
 
 ### 💡 **Challenges and Possible Solutions**  
 
@@ -66,8 +63,10 @@ Apart from these configuration-related difficulties, the overall implementation 
 
 ## **3. How to Start the Project**
 ### **⚠️ Prerequisites**
-- **Java 17**, **Maven**, **MySQL (If prefered as DBSM)**.
-- **Required tools** : **Web browser**, **VSCode** (or another editor), **PhpMyAdmin** (if you prefer MySQL DBMS) 
+a) **Docker 🐳**
+> We use it to install and start **PhpMyAdmin**, **Java 17**, **Maven**, and **MySQL**.
+
+b) **Required tools** : Web browser & VSCode (or another editor)
 
 ### **Installation and Execution**
 #### **1️⃣ Clone the project**
@@ -76,22 +75,31 @@ git clone https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024.git
 cd tpjpa2024
 ```
 
-#### **2️⃣ Start the database (JDBC/MySQL)**
-##### 🔘 JDBC
-###### The database server
-```sh
-sudo ./run-hsqldb-server.sh
-```
+#### **2️⃣ Setup the environment**
+> ⚠️ : These configs are better if you use VSCode
 
-###### The database viewer
+Open the project in your VSCode and open a terminal
 ```sh
-sudo ./show-hsqldb.sh
-```
+# Go into the folder .devcontainter with terminal
+cd .devcontainer
 
-##### 🔘 MySQL
-- **Open PhpMyAdmin** (after starting it in Xampp for eg) in the browser on the default port 3306 (or change the port number in the persistence.xml file)
-- Create the db "**base_hbah**"
-- **Edit the persistence.xml** to match with your PhpMyAdmin's credentials
+# Build the container of the project
+# It creates the containers and, at the same time, our database.
+docker compose build
+
+# Reopen the project in the container (Process 1 or 2 ; not the two)
+> Process 1 (inside the devcontainer)
+  - Always in VSCode, make Ctrl + Shift + P
+  - Type "Rebuild and open in Container" and select the option
+  # The project is now opened in the container and you can code directly inside this container
+
+> Process 2 (go into the container in terminal)
+  - docker compose up
+  - docker exec -it [container_id_or_name] bash(or sh)
+```
+**3️⃣ Run the backend** 
+
+Run **RestServer.java** file.
 
 #### **3️⃣ Run the backend**
 ```sh
