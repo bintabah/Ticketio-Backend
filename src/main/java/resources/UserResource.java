@@ -12,7 +12,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.PATCH;
 import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -67,5 +69,25 @@ private UserDao userDao = new UserDao();
     public Response deleteUser(@PathParam("id") Long id) {
         userDao.deleteUser(id);
         return Response.status(Response.Status.NO_CONTENT).build();
+    }
+
+    @PUT
+    @Path("/{id}")
+    @Operation(summary = "Mettre à jour un utilisateur", description = "Met à jour un utilisateur")
+    @ApiResponse(responseCode = "200", description = "Utilisateur mis à jour")
+    public Response updateUser(@PathParam("id") Long id, User user) {
+        user.setUserId(id);
+        userDao.updateUser(user);
+        return Response.status(Response.Status.OK).entity(new UserDto(user)).build();
+    }
+
+    @PATCH
+    @Path("/{id}")
+    @Operation(summary = "Mettre à jour partiellement un utilisateur", description = "Met à jour partiellement un utilisateur")
+    @ApiResponse(responseCode = "200", description = "Utilisateur mis à jour")
+    public Response partialUpdateUser(@PathParam("id") Long id, User user) {
+        user.setUserId(id);
+        userDao.partialUpdateUser(user);
+        return Response.status(Response.Status.OK).entity(new UserDto(user)).build();
     }
 }

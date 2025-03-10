@@ -63,9 +63,10 @@ Apart from these configuration-related difficulties, the overall implementation 
 
 ## **3. How to Start the Project**
 ### **⚠️ Prerequisites**
-- **Docker 🐳**
+a) **Docker 🐳**
 > We use it to install and start **PhpMyAdmin**, **Java 17**, **Maven**, and **MySQL**.
-- **Required tools** : **Web browser** & **VSCode** (or another editor)
+
+b) **Required tools** : Web browser & VSCode (or another editor)
 
 ### **Installation and Execution**
 #### **1️⃣ Clone the project**
@@ -83,12 +84,22 @@ Open the project in your VSCode and open a terminal
 cd .devcontainer
 
 # Build the container of the project
+# It creates the containers and, at the same time, our database.
 docker compose build
-# It creates the containers (and, at the same time, the “mydatabase” database.
-```
-**3️⃣ Run the backend**
 
-- Run **RestServer.java** file.
+# Reopen the project in the container (Process 1 or 2 ; not the two)
+> Process 1 (inside the devcontainer)
+  - Always in VSCode, make Ctrl + Shift + P
+  - Type "Rebuild and open in Container" and select the option
+  # The project is now opened in the container and you can code directly inside this container
+
+> Process 2 (go into the container in terminal)
+  - docker compose up
+  - docker exec -it [container_id_or_name] bash(or sh)
+```
+**3️⃣ Run the backend** 
+
+Run **RestServer.java** file.
 
 #### **3️⃣ Run the backend**
 ```sh

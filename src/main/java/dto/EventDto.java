@@ -22,7 +22,7 @@ public class EventDto {
         this.capacity = event.getCapacity();
         this.status = event.getStatus();
         this.popularity = event.getPopularity();
-        this.artistId = event.getArtist() != null ? event.getArtist().getId() : null;
+        this.artistId = event.getArtist() != null ? event.getArtist().getArtistId() : null;
     }
     
     public String getLabel() { return label; }

@@ -46,4 +46,50 @@ public class EventDao {
         }
         EntityManagerHelper.commit();
     }
+
+    /**
+     * Update an event
+     */ 
+    public void updateEvent(Event event) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        em.merge(event);
+        EntityManagerHelper.commit();
+    }
+
+    /**
+     * Partially update an event
+     */
+    public void partialUpdateEvent(Event event) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        Event eventToUpdate = em.find(Event.class, event.getEventId());
+        if (eventToUpdate != null) {
+            if (event.getLabel() != null) {
+                eventToUpdate.setLabel(event.getLabel());
+            }
+            if (event.getDate() != null) {
+                eventToUpdate.setDate(event.getDate());
+            }
+            if (event.getPlace() != null) {
+                eventToUpdate.setPlace(event.getPlace());
+            }
+            if (event.getPrice() != 0) {
+                eventToUpdate.setPrice(event.getPrice());
+            }
+            if (event.getDescription() != null) {
+                eventToUpdate.setDescription(event.getDescription());
+            }
+            if (event.getCapacity() != 0) {
+                eventToUpdate.setCapacity(event.getCapacity());
+            }
+            if (event.getStatus() != null) {
+                eventToUpdate.setStatus(event.getStatus());
+            }
+            if (event.getPopularity() != 0) {
+                eventToUpdate.setPopularity(event.getPopularity());
+            }
+        }
+        EntityManagerHelper.commit();
+    }
 }

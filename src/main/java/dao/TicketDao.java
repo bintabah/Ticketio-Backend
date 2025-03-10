@@ -50,4 +50,14 @@ public class TicketDao {
         }
         EntityManagerHelper.commit();
     }
+
+    /**
+     * Update a ticket
+     */
+    public void updateTicket(Ticket ticket) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        em.merge(ticket);
+        EntityManagerHelper.commit();
+    }
 }

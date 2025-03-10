@@ -40,7 +40,7 @@ public class Artist {
      * @return
      * Return the artist id
      */
-	public Long getId() {
+	public Long getArtistId() {
 		return artistId;
 	}
 
@@ -48,7 +48,7 @@ public class Artist {
      * @param artistId
      * Define the artist id
      */
-    public void setId(Long artistId) {
+    public void setArtistId(Long artistId) {
         this.artistId = artistId;
     }
 

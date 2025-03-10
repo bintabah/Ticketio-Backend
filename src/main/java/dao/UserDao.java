@@ -49,4 +49,41 @@ public class UserDao {
         }
         EntityManagerHelper.commit();
     }
+
+    /**
+     * Update a user
+     */
+    public void updateUser(User user) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        em.merge(user);
+        EntityManagerHelper.commit();
+    }
+
+    /**
+     * Partially update a user
+     */
+    public void partialUpdateUser(User user) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        User userToUpdate = em.find(User.class, user.getUserId());
+        if (userToUpdate != null) {
+            if (user.getFirstName() != null) {
+                userToUpdate.setFirstName(user.getFirstName());
+            }
+            if (user.getName() != null) {
+                userToUpdate.setName(user.getName());
+            }
+            if (user.getEmail() != null) {
+                userToUpdate.setEmail(user.getEmail());
+            }
+            if (user.getPassword() != null) {
+                userToUpdate.setPassword(user.getPassword());
+            }
+            if (user.getRole() != null) {
+                userToUpdate.setRole(user.getRole());
+            }
+        }
+        EntityManagerHelper.commit();
+    }
 }
