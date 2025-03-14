@@ -30,8 +30,10 @@ public class ArtistDao {
      * Save a new artist in the database
      */
     public void saveArtist(Artist artist) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        }
         em.persist(artist);
         EntityManagerHelper.commit();
     }
@@ -40,8 +42,10 @@ public class ArtistDao {
      * Delete an artist by its ID
      */
     public void deleteArtist(Long id) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         Artist artist = em.find(Artist.class, id);
         if (artist != null) {
             em.remove(artist);
@@ -53,8 +57,10 @@ public class ArtistDao {
      * Update an artist
      */
     public void updateArtist(Artist artist) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         em.merge(artist);
         EntityManagerHelper.commit();
     }
@@ -63,8 +69,10 @@ public class ArtistDao {
      * Partially update an artist
      */
     public void partialUpdateArtist(Artist artist) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         Artist artistToUpdate = em.find(Artist.class, artist.getArtistId());
         if (artistToUpdate != null) {
             if (artist.getName() != null) {

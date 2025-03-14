@@ -32,8 +32,10 @@ public class TicketDao {
      * Save a new ticket in the database
      */
     public void saveTicket(Ticket ticket) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         em.persist(ticket);
         EntityManagerHelper.commit();
     }
@@ -42,8 +44,10 @@ public class TicketDao {
      * Delete a ticket by its ID
      */
     public void deleteTicket(Long id) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         Ticket ticket = em.find(Ticket.class, id);
         if (ticket != null) {
             em.remove(ticket);
@@ -55,8 +59,10 @@ public class TicketDao {
      * Update a ticket
      */
     public void updateTicket(Ticket ticket) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         em.merge(ticket);
         EntityManagerHelper.commit();
     }

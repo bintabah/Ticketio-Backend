@@ -31,8 +31,10 @@ public class UserDao {
      * Save a new user in the database
      */
     public void saveUser(User user) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         em.persist(user);
         EntityManagerHelper.commit();
     }
@@ -41,8 +43,10 @@ public class UserDao {
      * Delete a user by its ID
      */
     public void deleteUser(Long id) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         User user = em.find(User.class, id);
         if (user != null) {
             em.remove(user);
@@ -54,8 +58,10 @@ public class UserDao {
      * Update a user
      */
     public void updateUser(User user) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         em.merge(user);
         EntityManagerHelper.commit();
     }
@@ -64,8 +70,10 @@ public class UserDao {
      * Partially update a user
      */
     public void partialUpdateUser(User user) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         User userToUpdate = em.find(User.class, user.getUserId());
         if (userToUpdate != null) {
             if (user.getFirstName() != null) {

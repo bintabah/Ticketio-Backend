@@ -9,8 +9,10 @@ public class GenericDao {
      * Delete all data from the database
      */
     public void deleteAllData() {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         em.createQuery("DELETE FROM Ticket").executeUpdate();
         em.createQuery("DELETE FROM Event").executeUpdate();
         em.createQuery("DELETE FROM Artist").executeUpdate();

@@ -38,8 +38,10 @@ public class EventDao {
      * Delete an event by its ID
      */
     public void deleteEvent(Long id) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         Event event = em.find(Event.class, id);
         if (event != null) {
             em.remove(event);
@@ -51,8 +53,10 @@ public class EventDao {
      * Update an event
      */ 
     public void updateEvent(Event event) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         em.merge(event);
         EntityManagerHelper.commit();
     }
@@ -61,8 +65,10 @@ public class EventDao {
      * Partially update an event
      */
     public void partialUpdateEvent(Event event) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
+        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
+        if (!em.getTransaction().isActive()) {
+            em.getTransaction().begin();
+        };
         Event eventToUpdate = em.find(Event.class, event.getEventId());
         if (eventToUpdate != null) {
             if (event.getLabel() != null) {
