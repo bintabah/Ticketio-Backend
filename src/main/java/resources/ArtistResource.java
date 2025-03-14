@@ -47,9 +47,8 @@ public class ArtistResource {
             @ApiResponse(responseCode = "500", description = "Erreur serveur")
     })
     public List<ArtistDto> getAllArtists() {
-        List<Artist> artists = artistDao.getAllArtists();
-
-        return artists.stream()
+        return artistDao.getAllArtists()
+                .stream()
                 .map(ArtistDto::new)
                 .collect(Collectors.toList());
     }

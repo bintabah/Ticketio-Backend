@@ -13,8 +13,8 @@ import domain.Event;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
-@WebServlet(name = "events",
-urlPatterns = {"/events"})
+@WebServlet(name = "eventss",
+urlPatterns = {"/eventss"})
 /**
  * MyServlet class
  */ 
