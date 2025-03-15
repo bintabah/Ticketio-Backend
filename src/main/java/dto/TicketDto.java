@@ -31,4 +31,12 @@ public class TicketDto {
     public String getDatePurchased() { return datePurchased; }
     public Long getEventId() { return eventId; }
     public Long getUserId() { return userId; }
+
+    public void setTicketId(Long ticketId) { this.ticketId = ticketId; }
+    public void setNoPlace(String noPlace) { this.noPlace = noPlace; }
+    public void setCode(String code) { this.code = code; }
+    public void setStatus(String status) { this.status = status; }
+    public void setDatePurchased(String datePurchased) { this.datePurchased = datePurchased; }
+    public void setEventId(Long eventId) { this.eventId = eventId; }
+    public void setUserId(Long userId) { this.userId = userId; }
 }

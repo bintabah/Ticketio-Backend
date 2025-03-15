@@ -6,8 +6,8 @@
 - [x] Environment setup  
 - [x] Database connection  
 - [x] JPA & Servlets implementation  
-- [ ] REST API development  
-- [ ] Testing and validation  
+- [x] REST API development  
+- [x] Testing and validation  
 - [ ] Deployment  
 
 
