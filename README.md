@@ -120,7 +120,7 @@ docker exec -it [container_id_or_name] bash(or sh)
 # Clean the project, install the dependencies and launch tests
 mvn clean install
 ```
-
+###  - - - - - - - INFOS
 > ℹ️ : At this step :
 - Java and Maven have been incorporated to the project
 - MySQL and PhpMyAdmin have been added too. You can view the db (mydatabase) here : http://0.0.0.0:8082 (username: root | password: root)
