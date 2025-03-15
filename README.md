@@ -43,7 +43,7 @@
 
 ❌ **What is not working yet** :
 - **Performance optimization pending:**  
-  - **Potential lazy loading issues** have not been tested yet.  
+- **Potential lazy loading issues** have not been tested yet.  
 
 ### 💡 **Challenges and Possible Solutions**  
 
@@ -91,7 +91,7 @@ cd .devcontainer
 docker compose build
 
 # Reopen the project in the container (Process 1 or 2 ; not the both)
-> Process 1 (inside the devcontainer)
+> Process 1 (RECOMMENDED)
   - Always in VSCode, make 'Ctrl + Shift + P'
   - Type "Rebuild and open in Container" and select the option
   - Wait until the end of the auto-installation of the dependencies added in the pom.xml (you can see the progress in terminal)
