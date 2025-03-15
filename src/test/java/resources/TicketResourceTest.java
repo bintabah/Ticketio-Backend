@@ -52,13 +52,11 @@ public class TicketResourceTest {
         userDao = new UserDao();
         ticketResource = new TicketResource();
         
-        // Create a test event that we'll use across all tests
         testEvent = new Event();
         testEvent.setLabel("Test Concert");
         testEvent.setDate(new Date(System.currentTimeMillis()));
         eventDao.saveEvent(testEvent);
         
-        // Create a test user that we'll use across all tests
         testUser = new User();
         testUser.setName("Test User");
         testUser.setEmail("test@example.com");
@@ -102,7 +100,6 @@ public class TicketResourceTest {
     public void testGetAllTickets() {
         genericDao.deleteAllData();
         
-        // Need to recreate our test entities since we deleted all data
         testEvent = new Event();
         testEvent.setLabel("Test Concert");
         testEvent.setDate(new Date(System.currentTimeMillis()));
@@ -113,7 +110,6 @@ public class TicketResourceTest {
         testUser.setEmail("test@example.com");
         userDao.saveUser(testUser);
         
-        // Create first ticket
         Ticket ticket1 = new Ticket();
         ticket1.setNoplace("A12");
         ticket1.setCode("TICK123");
@@ -124,7 +120,6 @@ public class TicketResourceTest {
         ticketDao.saveTicket(ticket1);
         Long id1 = ticket1.getTicketId();
         
-        // Create second ticket
         Ticket ticket2 = new Ticket();
         ticket2.setNoplace("B34");
         ticket2.setCode("TICK456");
@@ -161,7 +156,6 @@ public class TicketResourceTest {
 
     @Test
     public void testCreateTicket() {
-        // Create a DTO to send to the resource
         TicketDto ticketDto = new TicketDto();
         ticketDto.setNoPlace("C56");
         ticketDto.setCode("TICK789");
@@ -185,7 +179,6 @@ public class TicketResourceTest {
 
     @Test
     public void testUpdateTicket() {
-        // Create initial ticket
         Ticket ticket = new Ticket();
         ticket.setNoplace("D78");
         ticket.setCode("TICKOLD");
@@ -198,7 +191,6 @@ public class TicketResourceTest {
         Long generatedId = ticket.getTicketId();
         assertNotNull(generatedId, "Ticket ID should be generated");
 
-        // Create update data
         TicketDto updatedTicketDto = new TicketDto();
         updatedTicketDto.setNoPlace("D79");
         updatedTicketDto.setCode("TICKNEW");
@@ -220,7 +212,6 @@ public class TicketResourceTest {
 
     @Test
     public void testPartialUpdateTicket() {
-        // Create initial ticket
         Ticket ticket = new Ticket();
         ticket.setNoplace("E90");
         ticket.setCode("TICKPART");
@@ -233,7 +224,6 @@ public class TicketResourceTest {
         Long generatedId = ticket.getTicketId();
         assertNotNull(generatedId, "Ticket ID should be generated");
 
-        // Create partial update data - only updating status
         TicketDto partialTicketDto = new TicketDto();
         partialTicketDto.setStatus("COMPLETED");
 
@@ -242,9 +232,7 @@ public class TicketResourceTest {
         assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
         TicketDto ticketDto = (TicketDto) response.getEntity();
         assertEquals(generatedId, ticketDto.getTicketId());
-        // Only status should change
         assertEquals(partialTicketDto.getStatus(), ticketDto.getStatus());
-        // Other fields should remain the same
         assertEquals(ticket.getNoplace(), ticketDto.getNoPlace());
         assertEquals(ticket.getCode(), ticketDto.getCode());
         assertEquals(ticket.getDatePurchased().toString(), ticketDto.getDatePurchased());
@@ -252,7 +240,6 @@ public class TicketResourceTest {
 
     @Test
     public void testDeleteTicket() {
-        // Create ticket to delete
         Ticket ticket = new Ticket();
         ticket.setNoplace("F12");
         ticket.setCode("TICKDEL");
@@ -273,26 +260,24 @@ public class TicketResourceTest {
     
     @Test
     public void testInvalidEventOrUser() {
-        // Test creating a ticket with invalid event ID
         TicketDto invalidEventTicketDto = new TicketDto();
         invalidEventTicketDto.setNoPlace("G34");
         invalidEventTicketDto.setCode("TICKINV");
         invalidEventTicketDto.setStatus("ACTIVE");
         invalidEventTicketDto.setDatePurchased(LocalDate.now().toString());
-        invalidEventTicketDto.setEventId(999L); // Invalid event ID
+        invalidEventTicketDto.setEventId(999L);
         invalidEventTicketDto.setUserId(testUser.getUserId());
 
         Response response = ticketResource.createTicket(invalidEventTicketDto);
         assertEquals(Response.Status.BAD_REQUEST.getStatusCode(), response.getStatus());
         
-        // Test creating a ticket with invalid user ID
         TicketDto invalidUserTicketDto = new TicketDto();
         invalidUserTicketDto.setNoPlace("G34");
         invalidUserTicketDto.setCode("TICKINV");
         invalidUserTicketDto.setStatus("ACTIVE");
         invalidUserTicketDto.setDatePurchased(LocalDate.now().toString());
         invalidUserTicketDto.setEventId(testEvent.getEventId());
-        invalidUserTicketDto.setUserId(999L); // Invalid user ID
+        invalidUserTicketDto.setUserId(999L);
 
         response = ticketResource.createTicket(invalidUserTicketDto);
         assertEquals(Response.Status.BAD_REQUEST.getStatusCode(), response.getStatus());
@@ -303,11 +288,10 @@ public class TicketResourceTest {
         GenericDao finalGenericDao = new GenericDao();
         
         try {
-            // Make sure any transactions are rolled back
             try {
                 EntityManagerHelper.rollback();
             } catch (Exception e) {
-                // Ignore - just making sure we're clean
+                e.printStackTrace();
             }
             
             finalGenericDao.deleteAllData();
