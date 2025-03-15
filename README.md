@@ -1,6 +1,6 @@
 # **Progress Report - [Ticketio]**
 
-## **1. Current Progress**
+## **1. Current Progress ⏳**
 📌 **Current Status** :
 - [x] Project initialization  
 - [x] Environment setup  
@@ -12,10 +12,11 @@
 
 
 📢 **Progress Details** :    
-> We have completed the foundational setup, including database integration, JPA configuration, and servlet-based data handling. The project is currently **in progress**, with REST API development and documentation as the next major milestones.
+> We have completed the foundational setup, including database integration, JPA configuration, and servlet-based data handling. We've just finished to restructure our project to run exclusively with Docker containers, and have built the REST API of the project (including the use of DTOs). Currently, we're writing some tests about our API. The next major milestones will be the development of the frontend of the app.
+> ***Updated : 15/03/2025 (4:36PM)***
 ---
 
-## **2. Working Features and Issues**
+## **2. Working Features and Issues ⚙️**
 
   ✅ **What works** :
 - **JPA & Database Management:**  
@@ -38,6 +39,7 @@
 - **REST API is implemented:**
   - JPA services are exposes via REST with JaxR-RS
   - Endpoints **have been tested with Insomnia**. 
+  - Endpoints have also been tested with unit tests.
 
 ❌ **What is not working yet** :
 - **Performance optimization pending:**  
@@ -49,29 +51,30 @@ During the development process, we mainly encountered configuration-related issu
 
 - **Machine configuration issues** 🖥️  
   - We faced some difficulties setting up our development environments due to system-specific configurations.  
-  - **Solution:** We resolved these issues by carefully checking dependencies, ensuring proper Java and Maven installations, and aligning our database configurations.
-  - Perspective: We're thinking to setup our dev environment into a Docker Container to simplify the portability and the executability  
+  - **Solution:** We resolved these issues by rebasing completeley our app on Docker logic. The process to launch the project is now easier. Now, you don't need to  check dependencies, ensuring proper Java and Maven installations, and aligning our database configurations.
+  - Perspective: We're thinking to improve performance of our app by inspecting the port forwarding logic, and the docker containers
 
 - **Unavailable university database link** ❌  
   - The provided link (`http://anteros.istic.univ-rennes1.fr`) was not accessible, preventing us from connecting to the university’s MySQL database.  
-  - **Solution:** As a workaround, we decided to set up a **local MySQL database** to proceed with the project.  
+  - **Solution:** As a workaround, we decided to set up a **local MySQL database** to proceed with the project.
 
-Apart from these configuration-related difficulties, the overall implementation of JPA, Servlets, and database interactions went smoothly. Now, the next step is to finalize the REST API integration and ensure proper documentation with OpenAPI. 🚀  
+Apart from these configuration-related difficulties, the overall implementation of JPA, Servlets, and database interactions went smoothly. With as much difficulty as it takes to learn, we correctly finalized the REST API part of the project (OpenAPI documentation included), with the addition of DTO, without forgetting of course to test. The next step is to build the front part of the project and ensure proper documentation.  
 
 
 ---
 
-## **3. How to Start the Project**
+## **3. How to Start the Project 🚀**
 ### **⚠️ Prerequisites**
-a) **Docker 🐳**
+a) **Docker Engine 🐳**
 > We use it to install and start **PhpMyAdmin**, **Java 17**, **Maven**, and **MySQL**.
 
 b) **Required tools** : Web browser & VSCode (or another editor)
 
 ### **Installation and Execution**
-#### **1️⃣ Clone the project**
+#### **1️⃣ Clone the project and go inside its folder**
 ```sh
 git clone https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024.git
+
 cd tpjpa2024
 ```
 
@@ -87,41 +90,41 @@ cd .devcontainer
 # It creates the containers and, at the same time, our database.
 docker compose build
 
-# Reopen the project in the container (Process 1 or 2 ; not the two)
+# Reopen the project in the container (Process 1 or 2 ; not the both)
 > Process 1 (inside the devcontainer)
-  - Always in VSCode, make Ctrl + Shift + P
+  - Always in VSCode, make 'Ctrl + Shift + P'
   - Type "Rebuild and open in Container" and select the option
+  - Wait until the end of the auto-installation of the dependencies added in the pom.xml (you can see the progress in terminal)
   # The project is now opened in the container and you can code directly inside this container
 
 > Process 2 (go into the container in terminal)
   - docker compose up
   - docker exec -it [container_id_or_name] bash(or sh)
 ```
-**3️⃣ Run the backend** 
 
-Run **RestServer.java** file.
+> ℹ️ : At this step :
+- Java and Maven have been incorporated to the project
+- MySQL and PhpMyAdmin have been added too. You can view the db (mydatabase) here : http://0.0.0.0:8082 (username: root | password: root)
+- 💡 You can run the file **JpaTest.java** to insert data in the db. It is our main WS Rest.
 
-#### **3️⃣ Run the backend**
+**3️⃣ Start the backend** 
+
+Execute this cmd into your project terminal:
 ```sh
-# Clean and install dependencies written in the pom.xml
-mvn clean install
-
-# Then, run the RestServer.java file located in the project
-
-# To access the project in your browser
 mvn jetty:run
+# It starts the jetty server. 
 ```
+Now, the API endpoints are exposed through http://0.0.0.0:8081 .
 
 #### **4️⃣ Access the API**
-- **API Documentation** : http://localhost:8080/api/
+- **API Documentation** : http://0.0.0.0:8081/api/
 
 ## **4. Next Steps**
 
 📝 **Upcoming Tasks** :
 - Fix identified bugs
-- Complete API endpoints
-- Unit and integration testing
 - Documentation and performance improvements
+- Frontend part
 
 📌 **Additional Information**
 
