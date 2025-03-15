@@ -64,24 +64,42 @@ Apart from these configuration-related difficulties, the overall implementation 
 ---
 
 ## **3. How to Start the Project 🚀**
-### **⚠️ Prerequisites**
+#### **⚠️ Prerequisites**
 a) **Docker Engine 🐳**
 > We use it to install and start **PhpMyAdmin**, **Java 17**, **Maven**, and **MySQL**.
 
 b) **Required tools** : Web browser & VSCode (or another editor)
 
 ### **Installation and Execution**
-#### **1️⃣ Clone the project and go inside its folder**
+### **1️⃣ Clone the project and go inside its folder**
 ```sh
 git clone https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024.git
 
 cd tpjpa2024
 ```
 
-#### **2️⃣ Setup the environment**
+### **2️⃣ Setup the environment**
 > ⚠️ : These configs are better if you use VSCode
 
-Open the project in your VSCode and open a terminal
+Open the project in your VSCode
+***(Process 1 or 2 ; not the both)***
+
+### **Process 1 (RECOMMENDED)**
+
+> ⚠️ For this process, you have to add firstly the [DevContainer extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) to your VSCode
+
+```sh
+# Reopen the project in the container
+  - Always in VSCode, make 'Ctrl + Shift + P'
+  - Type "Rebuild and open in Container" and select the option
+  - Wait until the end of the auto-installation of the dependencies added in the pom.xml (you can see the progress in terminal)
+  # The project is now opened in the container and you can code directly inside this container
+```
+
+### **Process 2**
+> (SKIP THIS IF PROCESS 1 ALREADY DONE)
+
+Open a terminal
 ```sh
 # Go into the folder .devcontainter with terminal
 cd .devcontainer
@@ -90,24 +108,26 @@ cd .devcontainer
 # It creates the containers and, at the same time, our database.
 docker compose build
 
-# Reopen the project in the container (Process 1 or 2 ; not the both)
-> Process 1 (RECOMMENDED)
-  - Always in VSCode, make 'Ctrl + Shift + P'
-  - Type "Rebuild and open in Container" and select the option
-  - Wait until the end of the auto-installation of the dependencies added in the pom.xml (you can see the progress in terminal)
-  # The project is now opened in the container and you can code directly inside this container
+# It starts the container
+docker compose up
 
-> Process 2 (go into the container in terminal)
-  - docker compose up
-  - docker exec -it [container_id_or_name] bash(or sh)
+# Check the name of your container
+docker ps
+
+# Go inside your container
+docker exec -it [container_id_or_name] bash(or sh)
+
+# Clean the project, install the dependencies and launch tests
+mvn clean install
 ```
 
 > ℹ️ : At this step :
 - Java and Maven have been incorporated to the project
 - MySQL and PhpMyAdmin have been added too. You can view the db (mydatabase) here : http://0.0.0.0:8082 (username: root | password: root)
 - 💡 You can run the file **JpaTest.java** to insert data in the db. It is our main WS Rest.
+- Tests have been executed and their are all successful.
 
-**3️⃣ Start the backend** 
+### **3️⃣ Start the backend** 
 
 Execute this cmd into your project terminal:
 ```sh
@@ -116,7 +136,7 @@ mvn jetty:run
 ```
 Now, the API endpoints are exposed through http://0.0.0.0:8081 .
 
-#### **4️⃣ Access the API**
+### **4️⃣ Access the API**
 - **API Documentation** : http://0.0.0.0:8081/api/
 
 ## **4. Next Steps**
