@@ -104,18 +104,15 @@ Open a terminal
 # Go into the folder .devcontainter with terminal
 cd .devcontainer
 
-# Build the container of the project
-# It creates the containers and, at the same time, our database.
-docker compose build
+# It creates the containers and, at the same time, our database and start them.
+docker compose up --build
 
-# It starts the container
-docker compose up
-
-# Check the name of your container
+# Check the name of your container(probably devcontainer-workspace-1)
 docker ps
 
 # Go inside your container
 docker exec -it [container_id_or_name] bash(or sh)
+# eg: docker exec -it devcontainer-workspace-1 bash
 
 # Clean the project, install the dependencies and launch tests
 mvn clean install
