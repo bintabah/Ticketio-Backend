@@ -1,5 +1,7 @@
 package dto;
 
+import java.text.SimpleDateFormat;
+
 import domain.Event;
 
 public class EventDto {
@@ -15,9 +17,10 @@ public class EventDto {
     private Long artistId;
 
     public EventDto(Event event) {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
         this.eventId = event.getEventId();
         this.label = event.getLabel();
-        this.date = event.getDate().toString(); 
+        this.date = (event.getDate() != null) ? sdf.format(event.getDate()) : "No Date";
         this.place = event.getPlace();
         this.price = event.getPrice();
         this.description = event.getDescription();
