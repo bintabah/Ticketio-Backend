@@ -1,5 +1,5 @@
 {
-    "name": "TPJPA-2024",
+    "name": "Ticketio Backend",
     "dockerComposeFile": "docker-compose.yml",
     "service": "workspace",
     "workspaceFolder": "/workspace",
