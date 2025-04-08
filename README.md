@@ -73,9 +73,9 @@ b) **Required tools** : Web browser & VSCode (or another editor)
 ### **Installation and Execution**
 ### **1️⃣ Clone the project and go inside its folder**
 ```sh
-git clone https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024.git
+git clone https://gitlab2.istic.univ-rennes1.fr/ragbaholou/ticketio_back.git
 
-cd tpjpa2024
+cd ticketio_back
 ```
 
 ### **2️⃣ Setup the environment**
