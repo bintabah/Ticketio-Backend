@@ -1,15 +1,15 @@
 {
-    "name": "Ticketio Backend",
-    "dockerComposeFile": "docker-compose.yml",
-    "service": "workspace",
-    "workspaceFolder": "/workspace",
-    "extensions": [
-      "vscjava.vscode-java-pack",
-      "ms-azuretools.vscode-docker",
-      "eamodio.gitlens"
-    ],
-    "settings": {
-      "terminal.integrated.shell.linux": "/bin/bash"
-    },
-    "postCreateCommand": "mvn clean install"
-  }
+  "name": "Ticketio Backend",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "extensions": [
+    "vscjava.vscode-java-pack",
+    "ms-azuretools.vscode-docker",
+    "eamodio.gitlens"
+  ],
+  "settings": {
+    "terminal.integrated.shell.linux": "/bin/bash"
+  },
+  "postCreateCommand": "mvn clean install && mvn jetty:run"
+}
