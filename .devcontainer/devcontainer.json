@@ -11,5 +11,5 @@
   "settings": {
     "terminal.integrated.shell.linux": "/bin/bash"
   },
-  "postCreateCommand": "mvn clean install && mvn jetty:run"
+  "postCreateCommand": "mvn clean install"
 }
