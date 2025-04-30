@@ -4,6 +4,7 @@ import java.util.List;
 
 import domain.User;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jpa.EntityManagerHelper;
 
 /**
@@ -124,4 +125,20 @@ public class UserDao {
             EntityManagerHelper.clearPersistenceContext();
         }
     }
+
+    public User findByEmail(String email) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        try {
+            return em.createQuery(
+                "SELECT u FROM User u WHERE u.email = :email", User.class)
+                .setParameter("email", email)
+                .getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
+    }
+
+    
 }

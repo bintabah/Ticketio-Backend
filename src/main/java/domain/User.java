@@ -23,7 +23,6 @@ public class User {
     private String password;
     private String contact;
     private String role;
-    
     @JsonIgnore
     private List<Ticket> tickets;
 
