@@ -216,7 +216,7 @@ public class Event {
         this.popularity = popularity;
     }
 
-    @ManyToOne(cascade = CascadeType.PERSIST)
+    @ManyToOne
     @JoinColumn(name = "artist_id")
     /**
      * @return

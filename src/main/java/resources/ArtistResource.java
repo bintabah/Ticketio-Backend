@@ -71,22 +71,24 @@ public class ArtistResource {
     public Response updateArtist(@PathParam("id") Long id, Artist artist) {
         try {
             if (id == null || artist == null) {
+                System.err.println("Error updating artist: Invalid input - ID or artist is null");
                 return Response.status(Response.Status.BAD_REQUEST)
                              .entity("Invalid input: ID and artist must not be null")
                              .build();
             }
 
             artist.setArtistId(id);
-
             Artist updatedArtist = artistDao.updateArtist(artist);
             if (updatedArtist == null) {
+                System.err.println("Error updating artist: Artist with ID " + id + " not found");
                 return Response.status(Response.Status.NOT_FOUND)
                              .entity("Artist with ID " + id + " not found")
                              .build();
             }
-
             return Response.ok(new ArtistDto(updatedArtist)).build();
         } catch (Exception e) {
+            System.err.println("Error updating artist: " + e.getMessage());
+            e.printStackTrace(); // Print full stack trace for debugging
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
                          .entity("Error updating artist: " + e.getMessage())
                          .build();

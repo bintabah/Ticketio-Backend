@@ -90,6 +90,7 @@ public class ArtistDao {
         try {
             Artist existingArtist = em.find(Artist.class, artist.getArtistId());
             if (existingArtist == null) {
+                System.err.println("Error in ArtistDao.updateArtist: Artist with ID " + artist.getArtistId() + " not found");
                 EntityManagerHelper.rollback();
                 return null;
             }
@@ -112,6 +113,8 @@ public class ArtistDao {
             
             return mergedArtist;
         } catch (Exception e) {
+            System.err.println("Error in ArtistDao.updateArtist: " + e.getMessage());
+            e.printStackTrace(); // Print full stack trace for debugging
             EntityManagerHelper.rollback();
             throw e;
         } finally {

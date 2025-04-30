@@ -2,6 +2,7 @@ package dao;
 
 import java.util.List;
 import domain.Event;
+import domain.Artist;
 import jakarta.persistence.EntityManager;
 import jpa.EntityManagerHelper;
 
@@ -41,15 +42,79 @@ public class EventDao {
         }
     }
 
-    /**
-     * Save a new event in the database
-     */
     public void saveEvent(Event event) {
         EntityManager em = EntityManagerHelper.getEntityManager();
         EntityManagerHelper.beginTransaction();
         try {
+            // If there's an artist reference, get the managed entity
+            if (event.getArtist() != null && event.getArtist().getArtistId() != null) {
+                Artist managedArtist = em.find(Artist.class, event.getArtist().getArtistId());
+                if (managedArtist == null) {
+                    throw new IllegalArgumentException("Referenced artist does not exist");
+                }
+                event.setArtist(managedArtist);
+            }
+            
             em.persist(event);
             EntityManagerHelper.commit();
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
+    }
+    
+    public Event updateEvent(Event event) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        
+        try {
+            Event existingEvent = em.find(Event.class, event.getEventId());
+            if (existingEvent == null) {
+                EntityManagerHelper.rollback();
+                return null;
+            }
+    
+            // Update only non-null fields
+            if (event.getLabel() != null) {
+                existingEvent.setLabel(event.getLabel());
+            }
+            if (event.getDate() != null) {
+                existingEvent.setDate(event.getDate());
+            }
+            if (event.getPlace() != null) {
+                existingEvent.setPlace(event.getPlace());
+            }
+            if (event.getPrice() != 0) {
+                existingEvent.setPrice(event.getPrice());
+            }
+            if (event.getDescription() != null) {
+                existingEvent.setDescription(event.getDescription());
+            }
+            if (event.getCapacity() != 0) {
+                existingEvent.setCapacity(event.getCapacity());
+            }
+            if (event.getStatus() != null) {
+                existingEvent.setStatus(event.getStatus());
+            }
+            if (event.getPopularity() != 0) {
+                existingEvent.setPopularity(event.getPopularity());
+            }
+            if (event.getArtist() != null) {
+                Artist managedArtist = em.find(Artist.class, event.getArtist().getArtistId());
+                if (managedArtist == null) {
+                    throw new IllegalArgumentException("Referenced artist does not exist");
+                }
+                existingEvent.setArtist(managedArtist);
+            }
+    
+            // Merge the changes and ensure they are written to database
+            Event mergedEvent = em.merge(existingEvent);
+            em.flush();
+            EntityManagerHelper.commit();
+            
+            return mergedEvent;
         } catch (Exception e) {
             EntityManagerHelper.rollback();
             throw e;
@@ -78,60 +143,5 @@ public class EventDao {
         }
     }
 
-    /**
-     * Update an event
-     */ 
-    public Event updateEvent(Event event) {
-        EntityManager em = EntityManagerHelper.getEntityManager();
-        EntityManagerHelper.beginTransaction();
-        
-        try {
-            Event existingEvent = em.find(Event.class, event.getEventId());
-            if (existingEvent == null) {
-                EntityManagerHelper.rollback();
-                return null;
-            }
-
-            // Update only non-null fields
-            if (event.getLabel() != null) {
-                existingEvent.setLabel(event.getLabel());
-            }
-            if (event.getDate() != null) {
-                existingEvent.setDate(event.getDate());
-            }
-            if (event.getPlace() != null) {
-                existingEvent.setPlace(event.getPlace());
-            }
-            if (event.getPrice() != 0) {
-                existingEvent.setPrice(event.getPrice());
-            }
-            if (event.getDescription() != null) {
-                existingEvent.setDescription(event.getDescription());
-            }
-            if (event.getCapacity() != 0) {
-                existingEvent.setCapacity(event.getCapacity());
-            }
-            if (event.getStatus() != null) {
-                existingEvent.setStatus(event.getStatus());
-            }
-            if (event.getPopularity() != 0) {
-                existingEvent.setPopularity(event.getPopularity());
-            }
-            if (event.getArtist() != null) {
-                existingEvent.setArtist(event.getArtist());
-            }
-
-            // Merge the changes and ensure they are written to database
-            Event mergedEvent = em.merge(existingEvent);
-            em.flush();
-            EntityManagerHelper.commit();
-            
-            return mergedEvent;
-        } catch (Exception e) {
-            EntityManagerHelper.rollback();
-            throw e;
-        } finally {
-            EntityManagerHelper.clearPersistenceContext();
-        }
-    }
+    
 }
