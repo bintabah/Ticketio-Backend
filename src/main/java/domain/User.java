@@ -167,7 +167,7 @@ public class User {
     }
 
     
-    @OneToMany(mappedBy = "user", cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
     /**
      * @return
      * Return the user tickets

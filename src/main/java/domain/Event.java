@@ -234,7 +234,7 @@ public class Event {
         this.artist = artist;
     }
 
-    @OneToMany(mappedBy = "event", cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL)
     /**
      * @return
      * Return the tickets of the event

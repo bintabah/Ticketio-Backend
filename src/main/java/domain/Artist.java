@@ -84,7 +84,7 @@ public class Artist {
         this.genre = artistGenre;
     }
 
-    @OneToMany(mappedBy = "artist", cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "artist", cascade = CascadeType.ALL)
     /**
      * @return
      * Return the artist events
