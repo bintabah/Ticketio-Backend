@@ -7,6 +7,7 @@ import io.swagger.v3.jaxrs2.integration.resources.OpenApiResource;
 import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;
 import resources.ArtistResource;
+import resources.AuthResource;
 import resources.EventResource;
 import resources.SwaggerResource;
 import resources.TicketResource;
@@ -26,6 +27,7 @@ public class ApplicationRest extends Application{
         resources.add(ArtistResource.class);
         resources.add(EventResource.class);
         resources.add(TicketResource.class);
+        resources.add(AuthResource.class);
         
         resources.add(OpenApiResource.class);
         resources.add(SwaggerResource.class);
