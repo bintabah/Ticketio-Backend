@@ -55,9 +55,9 @@ public class JpaTest {
 			List<Artist> artists = manager.createQuery("Select a From Artist a", Artist.class).getResultList();
 
 			Event event1 = new Event("Concert de Hadja", new Date(), "Paris", 20.0, "Concert de Hadja à Paris", 1000,
-					"En cours", 0);
+					"Active", 0);
 			Event event2 = new Event("Concert de Koffi", new Date(), "Paris", 20.0, "Concert de Koffi à Paris", 1000,
-					"En cours", 0);
+					"Active", 0);
 
 			for (Artist artist : artists) {
 				if (artist.getName().equals("Hadja")) {
