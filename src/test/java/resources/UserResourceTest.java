@@ -109,7 +109,6 @@ public class UserResourceTest {
         user.setPassword("1234");
 
         Response response = userResource.createUser(user);
-
         assertEquals(Response.Status.CREATED.getStatusCode(), response.getStatus());
         UserDto userDto = (UserDto) response.getEntity();
         assertNotNull(userDto.getUserId());
@@ -136,7 +135,6 @@ public class UserResourceTest {
         Response response = userResource.updateUser(user.getUserId(), updatedUser);
         assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
         UserDto userDto = (UserDto) response.getEntity();
-
         assertEquals(user.getUserId(), userDto.getUserId());
         assertEquals(updatedUser.getName(), userDto.getName());
         assertEquals(updatedUser.getFirstName(), userDto.getFirstName());
@@ -161,7 +159,7 @@ public class UserResourceTest {
     }
 
     @Test
-    public void testGestUserByIdNotFound() {
+    public void testGetUserByIdNotFound() {
         Response response = userResource.getUserById(999L);
         assertEquals(Response.Status.NOT_FOUND.getStatusCode(), response.getStatus());
     }

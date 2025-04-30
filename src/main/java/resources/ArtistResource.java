@@ -65,17 +65,35 @@ public class ArtistResource {
     @Path("/{id}")
     @Operation(summary = "Update an artist", description = "Update an artist")
     @ApiResponse(responseCode = "200", description = "Artist updated")
+    @ApiResponse(responseCode = "404", description = "Artist not found")
+    @ApiResponse(responseCode = "400", description = "Invalid input")
+    @ApiResponse(responseCode = "500", description = "Server error")
     public Response updateArtist(@PathParam("id") Long id, Artist artist) {
         try {
-            artist.setArtistId(id);
-            artistDao.updateArtist(artist);
-            Artist updatedArtist = artistDao.getArtistById(id);
-            if (updatedArtist == null) {
-                return Response.status(Response.Status.NOT_FOUND).build();
+            // Validate input
+            if (id == null || artist == null) {
+                return Response.status(Response.Status.BAD_REQUEST)
+                             .entity("Invalid input: ID and artist must not be null")
+                             .build();
             }
+
+            // Set the ID on the artist object
+            artist.setArtistId(id);
+
+            // Attempt to update the artist
+            Artist updatedArtist = artistDao.updateArtist(artist);
+            if (updatedArtist == null) {
+                return Response.status(Response.Status.NOT_FOUND)
+                             .entity("Artist with ID " + id + " not found")
+                             .build();
+            }
+
+            // Return the updated artist
             return Response.ok(new ArtistDto(updatedArtist)).build();
         } catch (Exception e) {
-            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(e.getMessage()).build();
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                         .entity("Error updating artist: " + e.getMessage())
+                         .build();
         }
     }
 

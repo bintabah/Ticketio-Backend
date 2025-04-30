@@ -59,7 +59,7 @@ public class EventResource {
     public Response updateEvent(@PathParam("id") Long id, Event event) {
         try {
             event.setEventId(id);
-            eventDao.partialUpdateEvent(event);
+            eventDao.updateEvent(event);
             Event updatedEvent = eventDao.getEventById(id);
             if (updatedEvent == null) {
                 return Response.status(Response.Status.NOT_FOUND).build();
