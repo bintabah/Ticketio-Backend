@@ -70,17 +70,14 @@ public class ArtistResource {
     @ApiResponse(responseCode = "500", description = "Server error")
     public Response updateArtist(@PathParam("id") Long id, Artist artist) {
         try {
-            // Validate input
             if (id == null || artist == null) {
                 return Response.status(Response.Status.BAD_REQUEST)
                              .entity("Invalid input: ID and artist must not be null")
                              .build();
             }
 
-            // Set the ID on the artist object
             artist.setArtistId(id);
 
-            // Attempt to update the artist
             Artist updatedArtist = artistDao.updateArtist(artist);
             if (updatedArtist == null) {
                 return Response.status(Response.Status.NOT_FOUND)
@@ -88,7 +85,6 @@ public class ArtistResource {
                              .build();
             }
 
-            // Return the updated artist
             return Response.ok(new ArtistDto(updatedArtist)).build();
         } catch (Exception e) {
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
