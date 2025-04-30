@@ -30,16 +30,16 @@ public class ArtistResourceTest {
     @BeforeAll
     public void setUp() {
         genericDao = new GenericDao();
+        artistDao = new ArtistDao();
+        artistResource = new ArtistResource();
 
+        // Clean up any existing data
         try {
             EntityManagerHelper.rollback();
         } catch (Exception e) {
-            e.printStackTrace();
+            // Ignore if no active transaction
         }
         genericDao.deleteAllData();
-
-        artistDao = new ArtistDao();
-        artistResource = new ArtistResource();
     }
 
     @Test
@@ -187,7 +187,11 @@ public class ArtistResourceTest {
 
     @AfterAll
     public static void cleanUp() {
-        GenericDao finalGenericDao = new GenericDao();
-        finalGenericDao.deleteAllData();
+        try {
+            EntityManagerHelper.rollback();
+            EntityManagerHelper.clearPersistenceContext();
+        } catch (Exception e) {
+            // Ignore cleanup errors
+        }
     }
 }

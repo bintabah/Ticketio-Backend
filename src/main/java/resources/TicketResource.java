@@ -79,13 +79,25 @@ public class TicketResource {
     @Path("/{id}")
     @Operation(summary = "Update a ticket", description = "Update a ticket")
     @ApiResponse(responseCode = "200", description = "Ticket updated")
+    @ApiResponse(responseCode = "404", description = "Ticket not found")
+    @ApiResponse(responseCode = "400", description = "Invalid input")
+    @ApiResponse(responseCode = "500", description = "Server error")
     public Response updateTicket(@PathParam("id") Long id, TicketDto ticketDto) {
         try {
-            Ticket ticket = ticketDao.getTicketById(id);
-            if (ticket == null) {
-                return Response.status(Response.Status.NOT_FOUND).entity("Ticket not found").build();
+            if (id == null || ticketDto == null) {
+                return Response.status(Response.Status.BAD_REQUEST)
+                             .entity("Invalid input: ID and ticket must not be null")
+                             .build();
             }
 
+            Ticket ticket = ticketDao.getTicketById(id);
+            if (ticket == null) {
+                return Response.status(Response.Status.NOT_FOUND)
+                             .entity("Ticket with ID " + id + " not found")
+                             .build();
+            }
+
+            // Update only non-null fields
             if (ticketDto.getNoPlace() != null) {
                 ticket.setNoplace(ticketDto.getNoPlace());
             }
@@ -99,11 +111,14 @@ public class TicketResource {
                 ticket.setDatePurchased(Date.valueOf(ticketDto.getDatePurchased()));
             }
 
+            // Update relationships if provided
             if (ticketDto.getEventId() != null) {
                 EventDao eventDao = new EventDao();
                 Event event = eventDao.getEventById(ticketDto.getEventId());
                 if (event == null) {
-                    return Response.status(Response.Status.BAD_REQUEST).entity("Event not found").build();
+                    return Response.status(Response.Status.BAD_REQUEST)
+                                 .entity("Event with ID " + ticketDto.getEventId() + " not found")
+                                 .build();
                 }
                 ticket.setEvent(event);
             }
@@ -112,16 +127,25 @@ public class TicketResource {
                 UserDao userDao = new UserDao();
                 User user = userDao.getUserById(ticketDto.getUserId());
                 if (user == null) {
-                    return Response.status(Response.Status.BAD_REQUEST).entity("User not found").build();
+                    return Response.status(Response.Status.BAD_REQUEST)
+                                 .entity("User with ID " + ticketDto.getUserId() + " not found")
+                                 .build();
                 }
                 ticket.setUser(user);
             }
 
-            ticketDao.updateTicket(ticket);
-            Ticket updatedTicket = ticketDao.getTicketById(id);
+            Ticket updatedTicket = ticketDao.updateTicket(ticket);
+            if (updatedTicket == null) {
+                return Response.status(Response.Status.NOT_FOUND)
+                             .entity("Ticket with ID " + id + " not found")
+                             .build();
+            }
+
             return Response.ok(new TicketDto(updatedTicket)).build();
         } catch (Exception e) {
-            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(e.getMessage()).build();
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR)
+                         .entity("Error updating ticket: " + e.getMessage())
+                         .build();
         }
     }
 

@@ -14,7 +14,14 @@ public class ArtistDao {
      * Return a list of artists
      */
     public List<Artist> getAllArtists() {
-        return EntityManagerHelper.getEntityManager().createQuery("Select a From Artist a", Artist.class).getResultList();
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        try {
+            return em.createQuery("Select a From Artist a", Artist.class)
+                    .setHint("jakarta.persistence.cache.retrieveMode", "BYPASS")
+                    .getResultList();
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
     }
 
     /**
@@ -23,55 +30,92 @@ public class ArtistDao {
      * @return Return the artist
      */
     public Artist getArtistById(Long id) {
-        return EntityManagerHelper.getEntityManager().find(Artist.class, id);
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        try {
+            List<Artist> results = em.createQuery("Select a From Artist a where a.artistId = :id", Artist.class)
+                    .setParameter("id", id)
+                    .setHint("jakarta.persistence.cache.retrieveMode", "BYPASS")
+                    .getResultList();
+            return results.isEmpty() ? null : results.get(0);
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
     }
 
     /**
      * Save a new artist in the database
      */
     public void saveArtist(Artist artist) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        try {
+            em.persist(artist);
+            EntityManagerHelper.commit();
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
         }
-        em.persist(artist);
-        EntityManagerHelper.commit();
     }
 
     /**
      * Delete an artist by its ID
      */
     public void deleteArtist(Long id) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        };
-        Artist artist = em.find(Artist.class, id);
-        if (artist != null) {
-            em.remove(artist);
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        try {
+            Artist artist = em.find(Artist.class, id);
+            if (artist != null) {
+                em.remove(artist);
+            }
+            EntityManagerHelper.commit();
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
         }
-        EntityManagerHelper.commit();
     }
     
     /**
      * Update an artist
+     * @return The updated artist entity
      */
-    public void updateArtist(Artist artist) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        }
-        Artist existingArtist = em.find(Artist.class, artist.getArtistId());
-        if (existingArtist != null) {
+    public Artist updateArtist(Artist artist) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        
+        try {
+            Artist existingArtist = em.find(Artist.class, artist.getArtistId());
+            if (existingArtist == null) {
+                EntityManagerHelper.rollback();
+                return null;
+            }
+
+            // Update only non-null fields
             if (artist.getName() != null) {
                 existingArtist.setName(artist.getName());
             }
             if (artist.getGenre() != null) {
                 existingArtist.setGenre(artist.getGenre());
             }
+            if (artist.getEvents() != null) {
+                existingArtist.setEvents(artist.getEvents());
+            }
+
+            // Merge the changes and ensure they are written to database
+            Artist mergedArtist = em.merge(existingArtist);
             em.flush();
-            em.refresh(existingArtist);
+            EntityManagerHelper.commit();
+            
+            return mergedArtist;
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
         }
-        EntityManagerHelper.commit();
     }
 }

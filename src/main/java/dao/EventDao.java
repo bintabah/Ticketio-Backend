@@ -13,7 +13,14 @@ public class EventDao {
      * Return a list of events
      */
     public List<Event> getAllEvents() {
-        return EntityManagerHelper.getEntityManager().createQuery("Select e From Event e", Event.class).getResultList();
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        try {
+            return em.createQuery("Select e From Event e", Event.class)
+                    .setHint("jakarta.persistence.cache.retrieveMode", "BYPASS")
+                    .getResultList();
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
     }
 
     /**
@@ -22,80 +29,109 @@ public class EventDao {
      * @return Return the event
      */
     public Event getEventById(Long id) {
-        return EntityManagerHelper.getEntityManager().find(Event.class, id);
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        try {
+            List<Event> results = em.createQuery("Select e From Event e where e.eventId = :id", Event.class)
+                    .setParameter("id", id)
+                    .setHint("jakarta.persistence.cache.retrieveMode", "BYPASS")
+                    .getResultList();
+            return results.isEmpty() ? null : results.get(0);
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
     }
 
     /**
      * Save a new event in the database
      */
     public void saveEvent(Event event) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
         EntityManagerHelper.beginTransaction();
-        EntityManagerHelper.getEntityManager().persist(event);
-        EntityManagerHelper.commit();
+        try {
+            em.persist(event);
+            EntityManagerHelper.commit();
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
     }
 
     /**
      * Delete an event by its ID
      */
     public void deleteEvent(Long id) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        };
-        Event event = em.find(Event.class, id);
-        if (event != null) {
-            em.remove(event);
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        try {
+            Event event = em.find(Event.class, id);
+            if (event != null) {
+                em.remove(event);
+            }
+            EntityManagerHelper.commit();
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
         }
-        EntityManagerHelper.commit();
     }
 
     /**
      * Update an event
      */ 
-    public void updateEvent(Event event) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        };
-        em.merge(event);
-        EntityManagerHelper.commit();
-    }
+    public Event updateEvent(Event event) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        
+        try {
+            Event existingEvent = em.find(Event.class, event.getEventId());
+            if (existingEvent == null) {
+                EntityManagerHelper.rollback();
+                return null;
+            }
 
-    /**
-     * Partially update an event
-     */
-    public void partialUpdateEvent(Event event) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        };
-        Event eventToUpdate = em.find(Event.class, event.getEventId());
-        if (eventToUpdate != null) {
+            // Update only non-null fields
             if (event.getLabel() != null) {
-                eventToUpdate.setLabel(event.getLabel());
+                existingEvent.setLabel(event.getLabel());
             }
             if (event.getDate() != null) {
-                eventToUpdate.setDate(event.getDate());
+                existingEvent.setDate(event.getDate());
             }
             if (event.getPlace() != null) {
-                eventToUpdate.setPlace(event.getPlace());
+                existingEvent.setPlace(event.getPlace());
             }
             if (event.getPrice() != 0) {
-                eventToUpdate.setPrice(event.getPrice());
+                existingEvent.setPrice(event.getPrice());
             }
             if (event.getDescription() != null) {
-                eventToUpdate.setDescription(event.getDescription());
+                existingEvent.setDescription(event.getDescription());
             }
             if (event.getCapacity() != 0) {
-                eventToUpdate.setCapacity(event.getCapacity());
+                existingEvent.setCapacity(event.getCapacity());
             }
             if (event.getStatus() != null) {
-                eventToUpdate.setStatus(event.getStatus());
+                existingEvent.setStatus(event.getStatus());
             }
             if (event.getPopularity() != 0) {
-                eventToUpdate.setPopularity(event.getPopularity());
+                existingEvent.setPopularity(event.getPopularity());
             }
+            if (event.getArtist() != null) {
+                existingEvent.setArtist(event.getArtist());
+            }
+
+            // Merge the changes and ensure they are written to database
+            Event mergedEvent = em.merge(existingEvent);
+            em.flush();
+            EntityManagerHelper.commit();
+            
+            return mergedEvent;
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
         }
-        EntityManagerHelper.commit();
     }
 }

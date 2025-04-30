@@ -15,7 +15,14 @@ public class UserDao {
      * Return a list of users
      */
     public List<User> getAllUsers() {
-        return EntityManagerHelper.getEntityManager().createQuery("Select u From User u", User.class).getResultList();
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        try {
+            return em.createQuery("Select u From User u", User.class)
+                    .setHint("jakarta.persistence.cache.retrieveMode", "BYPASS")
+                    .getResultList();
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
     }
     
     /**
@@ -24,74 +31,97 @@ public class UserDao {
      * @return Return the user
      */
     public User getUserById(Long id) {
-        return EntityManagerHelper.getEntityManager().find(User.class, id);
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        try {
+            List<User> results = em.createQuery("Select u From User u left join fetch u.tickets where u.userId = :id", User.class)
+                    .setParameter("id", id)
+                    .setHint("jakarta.persistence.cache.retrieveMode", "BYPASS")
+                    .getResultList();
+            return results.isEmpty() ? null : results.get(0);
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
     }
 
     /**
      * Save a new user in the database
      */
     public void saveUser(User user) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        };
-        em.persist(user);
-        EntityManagerHelper.commit();
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        try {
+            em.persist(user);
+            EntityManagerHelper.commit();
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
+        }
     }
 
     /**
      * Delete a user by its ID
      */
     public void deleteUser(Long id) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        };
-        User user = em.find(User.class, id);
-        if (user != null) {
-            em.remove(user);
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        try {
+            User user = em.find(User.class, id);
+            if (user != null) {
+                em.remove(user);
+            }
+            EntityManagerHelper.commit();
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
         }
-        EntityManagerHelper.commit();
     }
 
     /**
      * Update a user
      */
-    public void updateUser(User user) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        };
-        em.merge(user);
-        EntityManagerHelper.commit();
-    }
+    public User updateUser(User user) {
+        EntityManager em = EntityManagerHelper.getEntityManager();
+        EntityManagerHelper.beginTransaction();
+        
+        try {
+            User existingUser = em.find(User.class, user.getUserId());
+            if (existingUser == null) {
+                EntityManagerHelper.rollback();
+                return null;
+            }
 
-    /**
-     * Partially update a user
-     */
-    public void partialUpdateUser(User user) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        };
-        User userToUpdate = em.find(User.class, user.getUserId());
-        if (userToUpdate != null) {
+            // Update only non-null fields
             if (user.getFirstName() != null) {
-                userToUpdate.setFirstName(user.getFirstName());
+                existingUser.setFirstName(user.getFirstName());
             }
             if (user.getName() != null) {
-                userToUpdate.setName(user.getName());
+                existingUser.setName(user.getName());
             }
             if (user.getEmail() != null) {
-                userToUpdate.setEmail(user.getEmail());
+                existingUser.setEmail(user.getEmail());
             }
             if (user.getPassword() != null) {
-                userToUpdate.setPassword(user.getPassword());
+                existingUser.setPassword(user.getPassword());
             }
             if (user.getRole() != null) {
-                userToUpdate.setRole(user.getRole());
+                existingUser.setRole(user.getRole());
             }
+
+            // Merge the changes and ensure they are written to database
+            User mergedUser = em.merge(existingUser);
+            em.flush();
+            EntityManagerHelper.commit();
+            
+            return mergedUser;
+        } catch (Exception e) {
+            EntityManagerHelper.rollback();
+            throw e;
+        } finally {
+            EntityManagerHelper.clearPersistenceContext();
         }
-        EntityManagerHelper.commit();
     }
 }
