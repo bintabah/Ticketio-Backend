@@ -79,9 +79,11 @@ public class JpaTest {
 		if (numOfUser == 0) {
 			User user1 = new User("Ali", "Traoré", "ali@example.com", "password123", "+225 01020304", "Client");
 			User user2 = new User("Mariam", "Diallo", "mariam@example.com", "securepass", "+224 56789012", "Client");
-
+			User user3 = new User("Admin", "Admin", "admin@admin.com", "root", "+224 56789012", "admin");
+			
 			manager.persist(user1);
 			manager.persist(user2);
+			manager.persist(user3);
 		}
 	}
 
