@@ -14,7 +14,14 @@ import dto.TicketDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.ws.rs.*;
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.DELETE;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
@@ -123,16 +130,16 @@ public class TicketResource {
                 ticket.setEvent(event);
             }
 
-            if (ticketDto.getUserId() != null) {
-                UserDao userDao = new UserDao();
-                User user = userDao.getUserById(ticketDto.getUserId());
-                if (user == null) {
-                    return Response.status(Response.Status.BAD_REQUEST)
-                                 .entity("User with ID " + ticketDto.getUserId() + " not found")
-                                 .build();
-                }
-                ticket.setUser(user);
+        if (ticketDto.getUserId() != null) {
+            UserDao userDao = new UserDao();
+            User user = userDao.getUserById(ticketDto.getUserId());
+            if (user == null) {
+                return Response.status(Response.Status.BAD_REQUEST)
+                            .entity("User with ID " + ticketDto.getUserId() + " not found")
+                            .build();
             }
+            ticket.setUser(user);
+        }
 
             Ticket updatedTicket = ticketDao.updateTicket(ticket);
             if (updatedTicket == null) {
