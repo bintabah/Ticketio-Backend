@@ -29,16 +29,16 @@ public class EventResourceTest {
     @BeforeAll
     public void setUp() {
         genericDao = new GenericDao();
+        eventDao = new EventDao();
+        eventResource = new EventResource();
 
+        // Clean up any existing data
         try {
             EntityManagerHelper.rollback();
         } catch (Exception e) {
-            e.printStackTrace();
+            // Ignore if no active transaction
         }
         genericDao.deleteAllData();
-
-        eventDao = new EventDao();
-        eventResource = new EventResource();
     }
 
     @Test
@@ -152,7 +152,11 @@ public class EventResourceTest {
 
     @AfterAll
     public static void cleanUp() {
-        GenericDao finalGenericDao = new GenericDao();
-        finalGenericDao.deleteAllData();
+        try {
+            EntityManagerHelper.rollback();
+            EntityManagerHelper.clearPersistenceContext();
+        } catch (Exception e) {
+            // Ignore cleanup errors
+        }
     }
 }

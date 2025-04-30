@@ -39,27 +39,36 @@ public class TicketResourceTest {
     @BeforeAll
     public void setUp() {
         genericDao = new GenericDao();
-
-        try {
-            EntityManagerHelper.rollback();
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        genericDao.deleteAllData();
-
         ticketDao = new TicketDao();
         eventDao = new EventDao();
         userDao = new UserDao();
         ticketResource = new TicketResource();
-        
+
+        // Clean up any existing data
+        try {
+            EntityManagerHelper.rollback();
+        } catch (Exception e) {
+            // Ignore if no active transaction
+        }
+        genericDao.deleteAllData();
+
+        // Create test data
         testEvent = new Event();
         testEvent.setLabel("Test Concert");
         testEvent.setDate(new Date(System.currentTimeMillis()));
+        testEvent.setPlace("Paris");
+        testEvent.setPrice(50.0);
+        testEvent.setDescription("A test event");
+        testEvent.setCapacity(100);
+        testEvent.setStatus("Active");
+        testEvent.setPopularity(5);
         eventDao.saveEvent(testEvent);
         
         testUser = new User();
         testUser.setName("Test User");
+        testUser.setFirstName("Test");
         testUser.setEmail("test@example.com");
+        testUser.setPassword("1234");
         userDao.saveUser(testUser);
     }
 
@@ -78,7 +87,6 @@ public class TicketResourceTest {
         assertNotNull(generatedId, "Ticket ID should be generated");
 
         Response response = ticketResource.getTicketById(generatedId);
-
         assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
         TicketDto ticketDto = (TicketDto) response.getEntity();
         assertEquals(generatedId, ticketDto.getTicketId());
@@ -149,7 +157,7 @@ public class TicketResourceTest {
                 assertEquals("PENDING", dto.getStatus());
             }
         }
-        
+
         assertTrue(foundTicket1, "First ticket should be found");
         assertTrue(foundTicket2, "Second ticket should be found");
     }
@@ -165,7 +173,6 @@ public class TicketResourceTest {
         ticketDto.setUserId(testUser.getUserId());
 
         Response response = ticketResource.createTicket(ticketDto);
-
         assertEquals(Response.Status.CREATED.getStatusCode(), response.getStatus());
         TicketDto createdTicketDto = (TicketDto) response.getEntity();
         assertNotNull(createdTicketDto.getTicketId(), "Ticket ID should be generated");
@@ -200,7 +207,6 @@ public class TicketResourceTest {
         updatedTicketDto.setUserId(testUser.getUserId());
 
         Response response = ticketResource.updateTicket(generatedId, updatedTicketDto);
-
         assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
         TicketDto ticketDto = (TicketDto) response.getEntity();
         assertEquals(generatedId, ticketDto.getTicketId());
@@ -208,6 +214,8 @@ public class TicketResourceTest {
         assertEquals(updatedTicketDto.getCode(), ticketDto.getCode());
         assertEquals(updatedTicketDto.getStatus(), ticketDto.getStatus());
         assertEquals(updatedTicketDto.getDatePurchased(), ticketDto.getDatePurchased());
+        assertEquals(testEvent.getEventId(), ticketDto.getEventId());
+        assertEquals(testUser.getUserId(), ticketDto.getUserId());
     }
 
     @Test
@@ -225,7 +233,6 @@ public class TicketResourceTest {
         assertNotNull(generatedId, "Ticket ID should be generated");
 
         Response response = ticketResource.deleteTicket(generatedId);
-
         assertEquals(Response.Status.NO_CONTENT.getStatusCode(), response.getStatus());
         assertNull(ticketDao.getTicketById(generatedId), "Ticket should be deleted");
     }
@@ -256,19 +263,12 @@ public class TicketResourceTest {
     }
 
     @AfterAll
-    public void cleanUp() {
-        GenericDao finalGenericDao = new GenericDao();
-        
+    public static void cleanUp() {
         try {
-            try {
-                EntityManagerHelper.rollback();
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            
-            finalGenericDao.deleteAllData();
+            EntityManagerHelper.rollback();
+            EntityManagerHelper.clearPersistenceContext();
         } catch (Exception e) {
-            System.err.println("Cleanup failed: " + e.getMessage());
+            // Ignore cleanup errors
         }
     }
 }
