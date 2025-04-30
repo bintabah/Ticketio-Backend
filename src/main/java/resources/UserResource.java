@@ -12,9 +12,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
-import jakarta.ws.rs.PATCH;
-import jakarta.ws.rs.POST;
 import jakarta.ws.rs.PUT;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
 import jakarta.ws.rs.Produces;
@@ -27,13 +26,13 @@ import jakarta.ws.rs.core.Response;
  */
 @Produces("application/json")
 @Consumes(MediaType.APPLICATION_JSON)
-@Tag(name = "Utilisateurs", description = "API pour gérer les utilisateurs")
+@Tag(name = "Users", description = "API to manage users")
 public class UserResource {
 private UserDao userDao = new UserDao();
 
     @GET
-    @Operation(summary = "Récupérer tous les utilisateurs", description = "Retourne la liste des utilisateurs")
-    @ApiResponse(responseCode = "200", description = "Succès")
+    @Operation(summary = "Get all users", description = "Returns the list of users")
+    @ApiResponse(responseCode = "200", description = "Success")
     public List<UserDto> getUsers() {
         return userDao.getAllUsers()
                       .stream()
@@ -43,9 +42,9 @@ private UserDao userDao = new UserDao();
 
     @GET
     @Path("/{id}")
-    @Operation(summary = "Récupérer un utilisateur par ID", description = "Retourne un utilisateur spécifique")
-    @ApiResponse(responseCode = "200", description = "Utilisateur trouvé")
-    @ApiResponse(responseCode = "404", description = "Utilisateur non trouvé")
+    @Operation(summary = "Get a user by ID", description = "Returns a specific user")
+    @ApiResponse(responseCode = "200", description = "User found")
+    @ApiResponse(responseCode = "404", description = "User not found")
     public Response getUserById(@PathParam("id") Long id) {
         User user = userDao.getUserById(id);
         if (user == null) {
@@ -55,8 +54,8 @@ private UserDao userDao = new UserDao();
     }
 
     @POST
-    @Operation(summary = "Créer un nouvel utilisateur", description = "Ajoute un nouvel utilisateur à la base de données")
-    @ApiResponse(responseCode = "201", description = "Utilisateur créé")
+    @Operation(summary = "Create a new user", description = "Add a new user to the database")
+    @ApiResponse(responseCode = "201", description = "User created")
     public Response createUser(User user) {
         userDao.saveUser(user);
         return Response.status(Response.Status.CREATED).entity(new UserDto(user)).build();
@@ -64,8 +63,8 @@ private UserDao userDao = new UserDao();
 
     @DELETE
     @Path("/{id}")
-    @Operation(summary = "Supprimer un utilisateur", description = "Supprime un utilisateur de la base de données")
-    @ApiResponse(responseCode = "204", description = "Utilisateur supprimé")
+    @Operation(summary = "Delete a user", description = "Delete a user from the database")
+    @ApiResponse(responseCode = "204", description = "User deleted")
     public Response deleteUser(@PathParam("id") Long id) {
         userDao.deleteUser(id);
         return Response.status(Response.Status.NO_CONTENT).build();
@@ -73,21 +72,19 @@ private UserDao userDao = new UserDao();
 
     @PUT
     @Path("/{id}")
-    @Operation(summary = "Mettre à jour un utilisateur", description = "Met à jour un utilisateur")
-    @ApiResponse(responseCode = "200", description = "Utilisateur mis à jour")
+    @Operation(summary = "Update a user", description = "Update a user")
+    @ApiResponse(responseCode = "200", description = "User updated")
     public Response updateUser(@PathParam("id") Long id, User user) {
-        user.setUserId(id);
-        userDao.updateUser(user);
-        return Response.status(Response.Status.OK).entity(new UserDto(user)).build();
-    }
-
-    @PATCH
-    @Path("/{id}")
-    @Operation(summary = "Mettre à jour partiellement un utilisateur", description = "Met à jour partiellement un utilisateur")
-    @ApiResponse(responseCode = "200", description = "Utilisateur mis à jour")
-    public Response partialUpdateUser(@PathParam("id") Long id, User user) {
-        user.setUserId(id);
-        userDao.partialUpdateUser(user);
-        return Response.status(Response.Status.OK).entity(new UserDto(user)).build();
+        try {
+            user.setUserId(id);
+            userDao.partialUpdateUser(user);
+            User updatedUser = userDao.getUserById(id);
+            if (updatedUser == null) {
+                return Response.status(Response.Status.NOT_FOUND).build();
+            }
+            return Response.ok(new UserDto(updatedUser)).build();
+        } catch (Exception e) {
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(e.getMessage()).build();
+        }
     }
 }

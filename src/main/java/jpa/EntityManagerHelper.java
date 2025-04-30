@@ -27,6 +27,7 @@ public class EntityManagerHelper {
     public static void closeEntityManager() {
         EntityManager em = threadLocal.get();
         if (em != null) {
+            em.clear();
             em.close();
             threadLocal.set(null);
         }
@@ -45,6 +46,12 @@ public class EntityManagerHelper {
     }
 
     public static void commit() {
-        getEntityManager().getTransaction().commit();
-    } 
+        EntityManager em = getEntityManager();
+        em.getTransaction().commit();
+    }
+
+    public static void clearPersistenceContext() {
+        EntityManager em = getEntityManager();
+        em.clear();
+    }
 }

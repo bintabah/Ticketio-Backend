@@ -144,28 +144,6 @@ public class ArtistResourceTest {
     }
 
     @Test
-    public void testPartialUpdateArtist() {
-        Artist artist = new Artist();
-        artist.setName("Initial Artist");
-        artist.setGenre("Rock");
-        artistDao.saveArtist(artist);
-        
-        Long generatedId = artist.getArtistId();
-        assertNotNull(generatedId, "Artist ID should be generated");
-
-        Artist partialUpdate = new Artist();
-        partialUpdate.setName("Partially Updated Artist");
-
-        Response response = artistResource.partialUpdateArtist(generatedId, partialUpdate);
-
-        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
-        ArtistDto artistDto = (ArtistDto) response.getEntity();
-        assertEquals(generatedId, artistDto.getArtistId());
-        assertEquals(partialUpdate.getName(), artistDto.getName());
-        assertEquals(artist.getGenre(), artistDao.getArtistById(generatedId).getGenre());
-    }
-
-    @Test
     public void testDeleteArtist() {
         Artist artist = new Artist();
         artist.setName("Artist to Delete");

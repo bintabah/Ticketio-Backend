@@ -12,11 +12,9 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 
-import java.util.ArrayList;
 import java.util.List;
 import dao.GenericDao;
 import dao.UserDao;
-import domain.Ticket;
 import domain.User;
 import dto.UserDto;
 import jpa.EntityManagerHelper;
@@ -60,7 +58,8 @@ public class UserResourceTest {
         assertEquals("Test", userById.getFirstName());
         assertEquals("ha@gmail.com", userById.getEmail());
         assertEquals("1234", userById.getPassword());
-        assertNull(userById.getTickets(), "User should not have tickets");
+        assertNotNull(userById.getTickets(), "Tickets list should not be null");
+        assertEquals(0, userById.getTickets().size(), "User should have no tickets");
     }
 
     @Test
@@ -133,21 +132,15 @@ public class UserResourceTest {
         updatedUser.setFirstName("Updated");
         updatedUser.setEmail("ha@gmail.com");
         updatedUser.setPassword("1234");
-        updatedUser.setTickets(new ArrayList<>());
 
-        Ticket ticket = new Ticket();
-        updatedUser.getTickets().add(ticket);
         Response response = userResource.updateUser(user.getUserId(), updatedUser);
         assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
         UserDto userDto = (UserDto) response.getEntity();
 
         assertEquals(user.getUserId(), userDto.getUserId());
-
         assertEquals(updatedUser.getName(), userDto.getName());
         assertEquals(updatedUser.getFirstName(), userDto.getFirstName());
         assertEquals(updatedUser.getEmail(), userDto.getEmail());
-
-        assertEquals(1, user.getTickets().size());
     }
 
     @Test
@@ -165,28 +158,6 @@ public class UserResourceTest {
         Response response = userResource.deleteUser(generatedId);
         assertEquals(Response.Status.NO_CONTENT.getStatusCode(), response.getStatus());
         assertNull(userDao.getUserById(generatedId));
-    }
-
-    @Test
-    public void testPartialUpdateUser() {
-        User user = new User();
-        user.setName("Initial User");
-        user.setFirstName("Initial");
-        user.setEmail("ha@gmail.com");
-        user.setPassword("1234");
-        userDao.saveUser(user);
-
-        Long generatedId = user.getUserId();
-        assertNotNull(generatedId, "User ID should be generated");
-
-        User partialUpdate = new User();
-        partialUpdate.setName("Partially Updated User");
-        Response response = userResource.partialUpdateUser(generatedId, partialUpdate);
-        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
-        UserDto userDto = (UserDto) response.getEntity();
-        assertEquals(generatedId, userDto.getUserId());
-        assertEquals(partialUpdate.getName(), userDto.getName());
-        assertEquals(user.getFirstName(), userDao.getUserById(generatedId).getFirstName());
     }
 
     @Test

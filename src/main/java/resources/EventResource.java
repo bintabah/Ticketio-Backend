@@ -16,16 +16,16 @@ import jakarta.ws.rs.core.Response;
 @Path("/events")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Tag(name = "Événements", description = "API pour gérer les événements")
+@Tag(name = "Events", description = "API to manage events")
 public class EventResource {
 
     private EventDao eventDao = new EventDao();
 
     @GET
     @Path("/{id}")
-    @Operation(summary = "Récupérer un événement par ID", description = "Retourne un événement spécifique")
-    @ApiResponse(responseCode = "200", description = "Événement trouvé")
-    @ApiResponse(responseCode = "404", description = "Événement non trouvé")
+    @Operation(summary = "Get an event by ID", description = "Returns a specific event")
+    @ApiResponse(responseCode = "200", description = "Event found")
+    @ApiResponse(responseCode = "404", description = "Event not found")
     public Response getEventById(@PathParam("id") Long id) {
         Event event = eventDao.getEventById(id);
         if (event == null) {
@@ -35,8 +35,8 @@ public class EventResource {
     }
 
     @GET
-    @Operation(summary = "Récupérer tous les événements", description = "Retourne la liste des événements")
-    @ApiResponse(responseCode = "200", description = "Succès")
+    @Operation(summary = "Get all events", description = "Returns all events")
+    @ApiResponse(responseCode = "200", description = "Success")
     public List<EventDto> getAllEvents() {
         return eventDao.getAllEvents()
                        .stream()
@@ -45,8 +45,8 @@ public class EventResource {
     }
 
     @POST
-    @Operation(summary = "Créer un événement", description = "Crée un nouvel événement")
-    @ApiResponse(responseCode = "201", description = "Événement créé")
+    @Operation(summary = "Create an event", description = "Create a new event")
+    @ApiResponse(responseCode = "201", description = "Event created")
     public Response createEvent(Event event) {
         eventDao.saveEvent(event);
         return Response.status(Response.Status.CREATED).entity(new EventDto(event)).build();
@@ -54,28 +54,26 @@ public class EventResource {
 
     @PUT
     @Path("/{id}")
-    @Operation(summary = "Mettre à jour un événement", description = "Met à jour un événement")
-    @ApiResponse(responseCode = "200", description = "Événement mis à jour")
+    @Operation(summary = "Update an event", description = "Update an event")
+    @ApiResponse(responseCode = "200", description = "Event updated")
     public Response updateEvent(@PathParam("id") Long id, Event event) {
-        event.setEventId(id);
-        eventDao.updateEvent(event);
-        return Response.status(Response.Status.OK).entity(new EventDto(event)).build();
-    }
-
-    @PATCH
-    @Path("/{id}")
-    @Operation(summary = "Mettre à jour partiellement un événement", description = "Met à jour partiellement un événement")
-    @ApiResponse(responseCode = "200", description = "Événement mis à jour")
-    public Response partialUpdateEvent(@PathParam("id") Long id, Event event) {
-        event.setEventId(id);
-        eventDao.partialUpdateEvent(event);
-        return Response.status(Response.Status.OK).entity(new EventDto(event)).build();
+        try {
+            event.setEventId(id);
+            eventDao.partialUpdateEvent(event);
+            Event updatedEvent = eventDao.getEventById(id);
+            if (updatedEvent == null) {
+                return Response.status(Response.Status.NOT_FOUND).build();
+            }
+            return Response.ok(new EventDto(updatedEvent)).build();
+        } catch (Exception e) {
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(e.getMessage()).build();
+        }
     }
 
     @DELETE
     @Path("/{id}")
-    @Operation(summary = "Supprimer un événement", description = "Supprime un événement")
-    @ApiResponse(responseCode = "204", description = "Événement supprimé")
+    @Operation(summary = "Delete an event", description = "Delete an event")
+    @ApiResponse(responseCode = "204", description = "Event deleted")
     public Response deleteEvent(@PathParam("id") Long id) {
         eventDao.deleteEvent(id);
         return Response.status(Response.Status.NO_CONTENT).build();

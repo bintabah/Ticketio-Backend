@@ -21,16 +21,16 @@ import jakarta.ws.rs.core.Response;
 @Path("/tickets")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-@Tag(name = "Tickets", description = "API pour gérer les tickets")
+@Tag(name = "Tickets", description = "API to manage tickets")
 public class TicketResource {
 
     private TicketDao ticketDao = new TicketDao();
 
     @GET
     @Path("/{id}")
-    @Operation(summary = "Récupérer un ticket par ID", description = "Retourne un ticket spécifique")
-    @ApiResponse(responseCode = "200", description = "Ticket trouvé")
-    @ApiResponse(responseCode = "404", description = "Ticket non trouvé")
+    @Operation(summary = "Get a ticket by ID", description = "Returns a specific ticket")
+    @ApiResponse(responseCode = "200", description = "Ticket found")
+    @ApiResponse(responseCode = "404", description = "Ticket not found")
     public Response getTicketById(@PathParam("id") Long id) {
         Ticket ticket = ticketDao.getTicketById(id);
         if (ticket == null) {
@@ -40,8 +40,8 @@ public class TicketResource {
     }
 
     @GET
-    @Operation(summary = "Récupérer tous les tickets", description = "Retourne la liste des tickets")
-    @ApiResponse(responseCode = "200", description = "Succès")
+    @Operation(summary = "Get all tickets", description = "Returns all tickets")
+    @ApiResponse(responseCode = "200", description = "Success")
     public List<TicketDto> getAllTickets() {
         return ticketDao.getAllTickets()
                         .stream()
@@ -50,8 +50,8 @@ public class TicketResource {
     }
 
     @POST
-    @Operation(summary = "Créer un ticket", description = "Crée un nouveau ticket")
-    @ApiResponse(responseCode = "201", description = "Ticket créé")
+    @Operation(summary = "Create a ticket", description = "Create a new ticket")
+    @ApiResponse(responseCode = "201", description = "Ticket created")
     public Response createTicket(TicketDto ticketDto) {
         Ticket ticket = new Ticket();
         ticket.setNoplace(ticketDto.getNoPlace());
@@ -65,7 +65,7 @@ public class TicketResource {
         User user = userDao.getUserById(ticketDto.getUserId());
     
         if (event == null || user == null) {
-            return Response.status(Response.Status.BAD_REQUEST).entity("Event ou User introuvable").build();
+            return Response.status(Response.Status.BAD_REQUEST).entity("Event or User not found").build();
         }
     
         ticket.setEvent(event);
@@ -77,88 +77,62 @@ public class TicketResource {
 
     @PUT
     @Path("/{id}")
-    @Operation(summary = "Mettre à jour un ticket", description = "Met à jour un ticket")
-    @ApiResponse(responseCode = "200", description = "Ticket mis à jour")
+    @Operation(summary = "Update a ticket", description = "Update a ticket")
+    @ApiResponse(responseCode = "200", description = "Ticket updated")
     public Response updateTicket(@PathParam("id") Long id, TicketDto ticketDto) {
-        Ticket ticket = ticketDao.getTicketById(id);
-        if (ticket == null) {
-            return Response.status(Response.Status.NOT_FOUND).entity("Ticket introuvable").build();
-        }
-    
-        ticket.setNoplace(ticketDto.getNoPlace());
-        ticket.setCode(ticketDto.getCode());
-        ticket.setStatus(ticketDto.getStatus());
-        ticket.setDatePurchased(Date.valueOf(ticketDto.getDatePurchased()));
-    
-        EventDao eventDao = new EventDao();
-        UserDao userDao = new UserDao();
-        Event event = eventDao.getEventById(ticketDto.getEventId());
-        User user = userDao.getUserById(ticketDto.getUserId());
-    
-        if (event == null || user == null) {
-            return Response.status(Response.Status.BAD_REQUEST).entity("Event ou User introuvable").build();
-        }
-    
-        ticket.setEvent(event);
-        ticket.setUser(user);
-    
-        ticketDao.updateTicket(ticket);
-        return Response.status(Response.Status.OK).entity(new TicketDto(ticket)).build();
-    }
+        try {
+            Ticket ticket = ticketDao.getTicketById(id);
+            if (ticket == null) {
+                return Response.status(Response.Status.NOT_FOUND).entity("Ticket not found").build();
+            }
 
-    @PATCH
-    @Path("/{id}")
-    @Operation(summary = "Mettre à jour partiellement un ticket", description = "Met à jour partiellement un ticket")
-    @ApiResponse(responseCode = "200", description = "Ticket mis à jour")
-    public Response partialUpdateTicket(@PathParam("id") Long id, TicketDto ticketDto) {
-        Ticket ticket = ticketDao.getTicketById(id);
-        if (ticket == null) {
-            return Response.status(Response.Status.NOT_FOUND).entity("Ticket introuvable").build();
-        }
-    
-        if (ticketDto.getNoPlace() != null) {
-            ticket.setNoplace(ticketDto.getNoPlace());
-        }
-        if (ticketDto.getCode() != null) {
-            ticket.setCode(ticketDto.getCode());
-        }
-        if (ticketDto.getStatus() != null) {
-            ticket.setStatus(ticketDto.getStatus());
-        }
-        if (ticketDto.getDatePurchased() != null) {
-            ticket.setDatePurchased(Date.valueOf(ticketDto.getDatePurchased()));
-        }
-    
-        if (ticketDto.getEventId() != null) {
-            EventDao eventDao = new EventDao();
-            Event event = eventDao.getEventById(ticketDto.getEventId());
-            if (event == null) {
-                return Response.status(Response.Status.BAD_REQUEST).entity("Event introuvable").build();
+            if (ticketDto.getNoPlace() != null) {
+                ticket.setNoplace(ticketDto.getNoPlace());
             }
-            ticket.setEvent(event);
-        }
-    
-        if (ticketDto.getUserId() != null) {
-            UserDao userDao = new UserDao();
-            User user = userDao.getUserById(ticketDto.getUserId());
-            if (user == null) {
-                return Response.status(Response.Status.BAD_REQUEST).entity("User introuvable").build();
+            if (ticketDto.getCode() != null) {
+                ticket.setCode(ticketDto.getCode());
             }
-            ticket.setUser(user);
+            if (ticketDto.getStatus() != null) {
+                ticket.setStatus(ticketDto.getStatus());
+            }
+            if (ticketDto.getDatePurchased() != null) {
+                ticket.setDatePurchased(Date.valueOf(ticketDto.getDatePurchased()));
+            }
+
+            if (ticketDto.getEventId() != null) {
+                EventDao eventDao = new EventDao();
+                Event event = eventDao.getEventById(ticketDto.getEventId());
+                if (event == null) {
+                    return Response.status(Response.Status.BAD_REQUEST).entity("Event not found").build();
+                }
+                ticket.setEvent(event);
+            }
+
+            if (ticketDto.getUserId() != null) {
+                UserDao userDao = new UserDao();
+                User user = userDao.getUserById(ticketDto.getUserId());
+                if (user == null) {
+                    return Response.status(Response.Status.BAD_REQUEST).entity("User not found").build();
+                }
+                ticket.setUser(user);
+            }
+
+            ticketDao.updateTicket(ticket);
+            Ticket updatedTicket = ticketDao.getTicketById(id);
+            return Response.ok(new TicketDto(updatedTicket)).build();
+        } catch (Exception e) {
+            return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity(e.getMessage()).build();
         }
-    
-        ticketDao.updateTicket(ticket);
-        return Response.status(Response.Status.OK).entity(new TicketDto(ticket)).build();
     }
 
     @DELETE
     @Path("/{id}")
-    @Operation(summary = "Supprimer un ticket", description = "Supprime un ticket")
-    @ApiResponse(responseCode = "204", description = "Ticket supprimé")
+    @Operation(summary = "Delete a ticket", description = "Delete a ticket")
+    @ApiResponse(responseCode = "204", description = "Ticket deleted")
     public Response deleteTicket(@PathParam("id") Long id) {
         Ticket ticket = ticketDao.getTicketById(id);
         if (ticket == null) {
-            return Response.status(Response.Status.NOT_FOUND).entity("Ticket introuvable").build();
+            return Response.status(Response.Status.NOT_FOUND).entity("Ticket not found").build();
         }
     
         ticketDao.deleteTicket(id);

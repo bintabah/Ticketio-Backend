@@ -60,27 +60,17 @@ public class ArtistDao {
         EntityManager em = EntityManagerHelper.getEntityManager();                                                         
         if (!em.getTransaction().isActive()) {
             em.getTransaction().begin();
-        };
-        em.merge(artist);
-        EntityManagerHelper.commit();
-    }
-
-    /**
-     * Partially update an artist
-     */
-    public void partialUpdateArtist(Artist artist) {
-        EntityManager em = EntityManagerHelper.getEntityManager();                                                         
-        if (!em.getTransaction().isActive()) {
-            em.getTransaction().begin();
-        };
-        Artist artistToUpdate = em.find(Artist.class, artist.getArtistId());
-        if (artistToUpdate != null) {
+        }
+        Artist existingArtist = em.find(Artist.class, artist.getArtistId());
+        if (existingArtist != null) {
             if (artist.getName() != null) {
-                artistToUpdate.setName(artist.getName());
+                existingArtist.setName(artist.getName());
             }
             if (artist.getGenre() != null) {
-                artistToUpdate.setGenre(artist.getGenre());
+                existingArtist.setGenre(artist.getGenre());
             }
+            em.flush();
+            em.refresh(existingArtist);
         }
         EntityManagerHelper.commit();
     }

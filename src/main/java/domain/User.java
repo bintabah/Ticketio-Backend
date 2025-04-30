@@ -1,6 +1,7 @@
 package domain;
 
 import java.util.List;
+import java.util.ArrayList;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -30,6 +31,7 @@ public class User {
      * Default constructor
      */
     public User() {
+        this.tickets = new ArrayList<>();
     }
 
     /**

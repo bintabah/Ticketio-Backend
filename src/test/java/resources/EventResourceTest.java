@@ -137,26 +137,6 @@ public class EventResourceTest {
     }
 
     @Test
-    public void testPartialUpdateEvent() {
-        Event event = new Event("Partial Event", new Date(), "Nantes", 20.0, "Description", 130, "Scheduled", 2);
-        eventDao.saveEvent(event);
-
-        Long generatedId = event.getEventId();
-        assertNotNull(generatedId, "Event ID should be generated");
-
-        Event partialUpdate = new Event();
-        partialUpdate.setLabel("Partially Updated Event");
-
-        Response response = eventResource.partialUpdateEvent(generatedId, partialUpdate);
-
-        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
-        EventDto eventDto = (EventDto) response.getEntity();
-        assertEquals(generatedId, eventDto.getEventId());
-        assertEquals(partialUpdate.getLabel(), eventDto.getLabel());
-        assertEquals(event.getPlace(), eventDao.getEventById(generatedId).getPlace());
-    }
-
-    @Test
     public void testDeleteEvent() {
         Event event = new Event("Event to Delete", new Date(), "Toulouse", 35.0, "Description", 250, "Active", 8);
         eventDao.saveEvent(event);

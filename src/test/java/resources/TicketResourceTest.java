@@ -211,34 +211,6 @@ public class TicketResourceTest {
     }
 
     @Test
-    public void testPartialUpdateTicket() {
-        Ticket ticket = new Ticket();
-        ticket.setNoplace("E90");
-        ticket.setCode("TICKPART");
-        ticket.setStatus("PENDING");
-        ticket.setDatePurchased(Date.valueOf(LocalDate.now().minusDays(2)));
-        ticket.setEvent(testEvent);
-        ticket.setUser(testUser);
-        ticketDao.saveTicket(ticket);
-        
-        Long generatedId = ticket.getTicketId();
-        assertNotNull(generatedId, "Ticket ID should be generated");
-
-        TicketDto partialTicketDto = new TicketDto();
-        partialTicketDto.setStatus("COMPLETED");
-
-        Response response = ticketResource.partialUpdateTicket(generatedId, partialTicketDto);
-
-        assertEquals(Response.Status.OK.getStatusCode(), response.getStatus());
-        TicketDto ticketDto = (TicketDto) response.getEntity();
-        assertEquals(generatedId, ticketDto.getTicketId());
-        assertEquals(partialTicketDto.getStatus(), ticketDto.getStatus());
-        assertEquals(ticket.getNoplace(), ticketDto.getNoPlace());
-        assertEquals(ticket.getCode(), ticketDto.getCode());
-        assertEquals(ticket.getDatePurchased().toString(), ticketDto.getDatePurchased());
-    }
-
-    @Test
     public void testDeleteTicket() {
         Ticket ticket = new Ticket();
         ticket.setNoplace("F12");
