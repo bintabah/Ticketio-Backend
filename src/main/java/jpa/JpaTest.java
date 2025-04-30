@@ -56,7 +56,7 @@ public class JpaTest {
 
 			Event event1 = new Event("Concert de Hadja", new Date(), "Paris", 20.0, "Concert de Hadja à Paris", 1000,
 					"ACTIVE", 0);
-			Event event2 = new Event("Concert de Koffi", new Date(), "Paris", 20.0, "Concert de Koffi à Paris", 1000,
+			Event event2 = new Event("Concerto à la Diabate", new Date(), "Conakry", 50.0, "Concert de Koffi à Conakry", 5000,
 					"ACTIVE", 0);
 
 			for (Artist artist : artists) {
