@@ -33,7 +33,7 @@ public class UserDao {
     public User getUserById(Long id) {
         EntityManager em = EntityManagerHelper.getEntityManager();
         try {
-            List<User> results = em.createQuery("Select u From User u where u.userId = :id", User.class)
+            List<User> results = em.createQuery("Select u From User u left join fetch u.tickets where u.userId = :id", User.class)
                     .setParameter("id", id)
                     .setHint("jakarta.persistence.cache.retrieveMode", "BYPASS")
                     .getResultList();
