@@ -56,7 +56,7 @@ public class JpaTest {
 
 			Event event1 = new Event("Concert de Hadja", new Date(), "Paris", 20.0, "Concert de Hadja à Paris", 1000,
 					"ACTIVE", 0);
-			Event event2 = new Event("Concert de Koffi", new Date(), "Paris", 20.0, "Concert de Koffi à Paris", 1000,
+			Event event2 = new Event("Concerto à la Diabate", new Date(), "Conakry", 50.0, "Concert de Koffi à Conakry", 5000,
 					"ACTIVE", 0);
 
 			for (Artist artist : artists) {
@@ -79,8 +79,8 @@ public class JpaTest {
 		if (numOfUser == 0) {
 			User user1 = new User("Ali", "Traoré", "ali@example.com", "password123", "+225 01020304", "Client");
 			User user2 = new User("Mariam", "Diallo", "mariam@example.com", "securepass", "+224 56789012", "Client");
-			User user3 = new User("Admin", "Admin", "admin@admin.com", "root", "+224 56789012", "admin");
-			
+			User user3 = new User("Admin", "Admin", "admin@admin.com", "admin", "+224 56789012", "admin");
+
 			manager.persist(user1);
 			manager.persist(user2);
 			manager.persist(user3);
