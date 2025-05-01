@@ -7,8 +7,7 @@
 - [x] Database connection  
 - [x] JPA & Servlets implementation  
 - [x] REST API development  
-- [x] Testing and validation  
-- [ ] ~~Deployment~~ (Not required for school project)
+- [x] Testing and validation
 
 
 📢 **Progress Details** :    
@@ -118,7 +117,7 @@ mvn clean install
 > ℹ️ : At this step:
 - Java and Maven have been incorporated into the project
 - MySQL and PhpMyAdmin have been added. You can view the database (mydatabase) at: http://0.0.0.0:8082 (username: root | password: root)
-- 💡 You can run the file **JpaTest.java** to insert data in the database.
+- 💡 You can run the file **JpaTest.java** to insert data in the database (RECOMMENDED).
 - All tests have been executed successfully.
 
 ### **3️⃣ Start the backend** 
@@ -146,5 +145,5 @@ As this is a school project, deployment to a production environment was not requ
 📌 **Additional Information**
 
 👥 **Team Members** : [AGBAHOLOU Romaric Armel](https://gitlab2.istic.univ-rennes1.fr/ragbaholou), [BAH Hadja Sory Binta](https://gitlab2.istic.univ-rennes1.fr/hbah)  
-👨‍🏫 **Project Supervisor** : [Aymeric Blot](https://gitlab2.istic.univ-rennes1.fr/ayblot)    
+👨‍🏫 **Project Supervisor** : [Chiara Relevat](https://gitlab2.istic.univ-rennes1.fr/crelevat)    
 📂 **Git Repository URL** : https://gitlab2.istic.univ-rennes1.fr/ragbaholou/ticketio_back
