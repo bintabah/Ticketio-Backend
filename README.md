@@ -8,12 +8,12 @@
 - [x] JPA & Servlets implementation  
 - [x] REST API development  
 - [x] Testing and validation  
-- [ ] Deployment  
+- [ ] ~~Deployment~~ (Not required for school project)
 
 
 📢 **Progress Details** :    
-> We have completed the foundational setup, including database integration, JPA configuration, and servlet-based data handling. We've just finished to restructure our project to run exclusively with Docker containers, and have built the REST API of the project (including the use of DTOs). Currently, we're writing some tests about our API. The next major milestones will be the development of the frontend of the app.
-> ***Updated : 15/03/2025 (4:36PM)***
+> We have completed the backend development, including database integration, JPA configuration, and RESTful API implementation. Our project is fully dockerized for easy setup and deployment in development environments. The API endpoints are properly tested and documented with OpenAPI/Swagger. As this is a school project, we will not be deploying to a production environment.
+> ***Updated : 30/04/2025 (11:59PM)***
 ---
 
 ## **2. Working Features and Issues ⚙️**
@@ -37,28 +37,25 @@
   - **Swagger/OpenAPI** has been integrated successfully (http://0.0.0.0:8081/openapi.json).   
 
 - **REST API is implemented:**
-  - JPA services are exposes via REST with JaxR-RS
-  - Endpoints **have been tested with Insomnia**. 
-  - Endpoints have also been tested with unit tests.
+  - JPA services are exposed via REST with JAX-RS
+  - Authentication system with login endpoint
+  - All endpoints **have been tested with Insomnia**
+  - Unit tests provide comprehensive coverage of API functionality
+  - DTOs are used for data transfer between layers
 
-❌ **What is not working yet** :
-- **Performance optimization pending:**  
-- **Potential lazy loading issues** have not been tested yet.  
-
-### 💡 **Challenges and Possible Solutions**  
+### 💡 **Challenges and Solutions**  
 
 During the development process, we mainly encountered configuration-related issues rather than implementation problems. The main challenges were:  
 
 - **Machine configuration issues** 🖥️  
   - We faced some difficulties setting up our development environments due to system-specific configurations.  
-  - **Solution:** We resolved these issues by rebasing completeley our app on Docker logic. The process to launch the project is now easier. Now, you don't need to  check dependencies, ensuring proper Java and Maven installations, and aligning our database configurations.
-  - Perspective: We're thinking to improve performance of our app by inspecting the port forwarding logic, and the docker containers
+  - **Solution:** We resolved these issues by completely dockerizing our app. The process to launch the project is now streamlined and consistent across different environments.
 
 - **Unavailable university database link** ❌  
-  - The provided link (`http://anteros.istic.univ-rennes1.fr`) was not accessible, preventing us from connecting to the university’s MySQL database.  
+  - The provided link (`http://anteros.istic.univ-rennes1.fr`) was not accessible, preventing us from connecting to the university's MySQL database.  
   - **Solution:** As a workaround, we decided to set up a **local MySQL database** to proceed with the project.
 
-Apart from these configuration-related difficulties, the overall implementation of JPA, Servlets, and database interactions went smoothly. With as much difficulty as it takes to learn, we correctly finalized the REST API part of the project (OpenAPI documentation included), with the addition of DTO, without forgetting of course to test. The next step is to build the front part of the project and ensure proper documentation.  
+Apart from these configuration-related difficulties, the overall implementation of JPA, Servlets, and database interactions went smoothly. We successfully completed the REST API part of the project (OpenAPI documentation included), with proper DTO implementation and comprehensive testing.
 
 
 ---
@@ -79,21 +76,21 @@ cd ticketio_back
 ```
 
 ### **2️⃣ Setup the environment**
-> ⚠️ : These configs are better if you use VSCode
+> ⚠️ : These configs are optimal when using VSCode
 
 Open the project in your VSCode
-***(Process 1 or 2 ; not the both)***
+***(Choose either Process 1 or 2; not both)***
 
 ### **Process 1 (RECOMMENDED)**
 
-> ⚠️ For this process, you have to add firstly the [DevContainer extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) to your VSCode
+> ⚠️ For this process, you need to install the [DevContainer extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) in VSCode
 
 ```sh
 # Reopen the project in the container
-  - Always in VSCode, make 'Ctrl + Shift + P'
+  - In VSCode, press 'Ctrl + Shift + P'
   - Type "Rebuild and open in Container" and select the option
-  - Wait until the end of the auto-installation of the dependencies added in the pom.xml (you can see the progress in terminal)
-  # The project is now opened in the container and you can code directly inside this container
+  - Wait for the installation of dependencies from pom.xml (progress visible in terminal)
+  # The project is now opened in the container and you can code directly inside this environment
 ```
 
 ### **Process 2**
@@ -104,47 +101,50 @@ Open a terminal
 # Go into the folder .devcontainter with terminal
 cd .devcontainer
 
-# It creates the containers and, at the same time, our database and start them.
+# Create the containers, database, and start them
 docker compose up --build
 
-# Check the name of your container(probably devcontainer-workspace-1)
+# Check the name of your container
 docker ps
 
 # Go inside your container
-docker exec -it [container_id_or_name] bash(or sh)
+docker exec -it [container_id_or_name] bash
 # eg: docker exec -it devcontainer-workspace-1 bash
 
-# Clean the project, install the dependencies and launch tests
+# Clean the project, install the dependencies and run tests
 mvn clean install
 ```
 ###  - - - - - - - INFOS
-> ℹ️ : At this step :
-- Java and Maven have been incorporated to the project
-- MySQL and PhpMyAdmin have been added too. You can view the db (mydatabase) here : http://0.0.0.0:8082 (username: root | password: root)
-- 💡 You can run the file **JpaTest.java** to insert data in the db. It is our main WS Rest.
-- Tests have been executed and their are all successful.
+> ℹ️ : At this step:
+- Java and Maven have been incorporated into the project
+- MySQL and PhpMyAdmin have been added. You can view the database (mydatabase) at: http://0.0.0.0:8082 (username: root | password: root)
+- 💡 You can run the file **JpaTest.java** to insert data in the database.
+- All tests have been executed successfully.
 
 ### **3️⃣ Start the backend** 
 
-Execute this cmd into your project terminal:
+Execute this command in your project terminal:
 ```sh
 mvn jetty:run
-# It starts the jetty server. 
+# This starts the Jetty server 
 ```
-Now, the API endpoints are exposed through http://0.0.0.0:8081 .
+Now, the API endpoints are accessible at http://0.0.0.0:8081.
 
 ### **4️⃣ Access the API**
 - **API Documentation** : http://0.0.0.0:8081/api/
+- **API Endpoints** : http://0.0.0.0:8081/api/[resource-name]
+- **Authentication** : Use the login endpoint at http://0.0.0.0:8081/api/auth/login
 
-## **4. Next Steps**
+> **Note:** This README focuses on the backend implementation. For information about the frontend application that consumes this API, please refer to the README in the frontend repository.
 
-📝 **Upcoming Tasks** :
-- Fix identified bugs
-- Documentation and performance improvements
-- Frontend part
+## **4. Conclusion**
+
+This project has successfully implemented a backend REST API for a ticket management system using JPA, Servlets, and JAX-RS. We've created a containerized development environment for consistent setup and testing. The API provides comprehensive endpoints for managing tickets and related entities, with proper documentation via OpenAPI/Swagger and a working authentication system.
+
+As this is a school project, deployment to a production environment was not required or implemented.
 
 📌 **Additional Information**
 
 👥 **Team Members** : [AGBAHOLOU Romaric Armel](https://gitlab2.istic.univ-rennes1.fr/ragbaholou), [BAH Hadja Sory Binta](https://gitlab2.istic.univ-rennes1.fr/hbah)  
 👨‍🏫 **Project Supervisor** : [Aymeric Blot](https://gitlab2.istic.univ-rennes1.fr/ayblot)    
-📂 **Git Repository URL** : https://gitlab2.istic.univ-rennes1.fr/ragbaholou/tpjpa2024  
+📂 **Git Repository URL** : https://gitlab2.istic.univ-rennes1.fr/ragbaholou/ticketio_back
