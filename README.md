@@ -64,7 +64,12 @@ Apart from these configuration-related difficulties, the overall implementation 
 a) **Docker Engine 🐳**
 > We use it to install and start **PhpMyAdmin**, **Java 17**, **Maven**, and **MySQL**.
 
-b) **Required tools** : Web browser & VSCode (or another editor)
+b) Execute this command now: (to create a shared network for back and front)
+```sh
+docker network create devnetwork
+```
+
+c) **Required tools** : Web browser & VSCode (or another editor)
 
 ### **Installation and Execution**
 ### **1️⃣ Clone the project and go inside its folder**
