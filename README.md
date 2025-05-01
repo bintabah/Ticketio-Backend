@@ -74,7 +74,7 @@ c) **Required tools** : Web browser & VSCode (or another editor)
 ### **Installation and Execution**
 ### **1️⃣ Clone the project and go inside its folder**
 ```sh
-git clone https://gitlab2.istic.univ-rennes1.fr/ragbaholou/ticketio_back.git
+git clone https://gitlab2.istic.univ-rennes1.fr/sir/ticketio_back.git
 
 cd ticketio_back
 ```
@@ -151,4 +151,5 @@ As this is a school project, deployment to a production environment was not requ
 
 👥 **Team Members** : [AGBAHOLOU Romaric Armel](https://gitlab2.istic.univ-rennes1.fr/ragbaholou), [BAH Hadja Sory Binta](https://gitlab2.istic.univ-rennes1.fr/hbah)  
 👨‍🏫 **Project Supervisor** : [Chiara Relevat](https://gitlab2.istic.univ-rennes1.fr/crelevat)    
-📂 **Git Repository URL** : https://gitlab2.istic.univ-rennes1.fr/ragbaholou/ticketio_back
+📂 **Backend Repository URL** : https://gitlab2.istic.univ-rennes1.fr/sir/ticketio_back   
+📂 **Frontend Repository** : https://gitlab2.istic.univ-rennes1.fr/sir/ticketio_front   
