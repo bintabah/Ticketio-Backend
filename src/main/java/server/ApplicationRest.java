@@ -3,6 +3,7 @@ package server;
 import java.util.HashSet;
 import java.util.Set;
 
+import filter.CorsFilter;
 import io.swagger.v3.jaxrs2.integration.resources.OpenApiResource;
 import jakarta.ws.rs.ApplicationPath;
 import jakarta.ws.rs.core.Application;
@@ -29,6 +30,7 @@ public class ApplicationRest extends Application{
         resources.add(TicketResource.class);
         resources.add(AuthResource.class);
         
+        resources.add(CorsFilter.class);
         resources.add(OpenApiResource.class);
         resources.add(SwaggerResource.class);
         

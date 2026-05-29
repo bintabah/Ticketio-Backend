@@ -10,7 +10,8 @@ import java.util.logging.Logger;
 public class RestServer {
 
     public static void main(String[] args) throws Exception {
-        int port = 8081;
+        String portEnv = System.getenv("PORT");
+        int port = portEnv != null ? Integer.parseInt(portEnv) : 8081;
 
         Server server = new Server(port);
         ServletContextHandler context = new ServletContextHandler(ServletContextHandler.SESSIONS);

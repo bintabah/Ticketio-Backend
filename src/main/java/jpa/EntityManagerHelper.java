@@ -10,7 +10,8 @@ public class EntityManagerHelper {
     private static final ThreadLocal<EntityManager> threadLocal;
 
     static {
-        emf = Persistence.createEntityManagerFactory("mysql");      
+        String unit = System.getenv().getOrDefault("PERSISTENCE_UNIT", "hsqldb-mem");
+        emf = Persistence.createEntityManagerFactory(unit);
         threadLocal = new ThreadLocal<EntityManager>();
     }
 
