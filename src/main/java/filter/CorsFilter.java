@@ -27,10 +27,12 @@ public class CorsFilter implements ContainerRequestFilter, ContainerResponseFilt
 
     @Override
     public void filter(ContainerRequestContext request, ContainerResponseContext response) {
-        response.getHeaders().add("Access-Control-Allow-Origin", resolveOrigin(request));
-        response.getHeaders().add("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
-        response.getHeaders().add("Access-Control-Allow-Headers", "Origin, Content-Type, Accept, Authorization");
-        response.getHeaders().add("Access-Control-Allow-Credentials", "true");
+        if (!response.getHeaders().containsKey("Access-Control-Allow-Origin")) {
+            response.getHeaders().add("Access-Control-Allow-Origin", resolveOrigin(request));
+            response.getHeaders().add("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
+            response.getHeaders().add("Access-Control-Allow-Headers", "Origin, Content-Type, Accept, Authorization");
+            response.getHeaders().add("Access-Control-Allow-Credentials", "true");
+        }
     }
 
     private String resolveOrigin(ContainerRequestContext request) {
